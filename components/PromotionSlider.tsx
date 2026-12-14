@@ -84,7 +84,7 @@ export function PromotionSlider() {
       </div>
       <div className={`heroVisual ${promotion.image ? "hasUploadedPromotion" : ""}`} key={`visual-${promotion.id}`}>
         <div className="visualHalo" />
-        {promotion.image ? <img className="heroUploadedImage" src={promotion.image} alt={promotion.title} /> : <div className={`heroDrink heroDrink${active + 1}`}><div className="drinkLid" /><div className="drinkFoam"/><div className="drinkLogo">LEVIEN<small>CAFE</small></div></div>}
+        {promotion.image ? <img className="heroUploadedImage" src={promotion.image} alt={promotion.title} /> : <div className="heroBrandMark" aria-hidden="true"><span>LEVIEN</span><strong>CAFE</strong><small>Vietnamese coffee & bánh mì</small></div>}
         <div className="promoInfoCard"><span>{promotion.eyebrow}</span><strong>{promotion.title}</strong><small>{promotion.description}</small></div>
       </div>
       <button className="sliderArrow right" onClick={() => move(1)} aria-label="Next promotion">›</button>

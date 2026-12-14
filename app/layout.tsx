@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./storefront-refresh.css";
 import { StoreProvider } from "@/components/StoreProvider";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SiteDataProvider } from "@/components/SiteDataProvider";
