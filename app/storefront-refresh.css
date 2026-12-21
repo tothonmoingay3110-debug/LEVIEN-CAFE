@@ -1,0 +1,108 @@
+/* A quieter, editorial storefront. Holiday artwork remains intentionally separate. */
+.heroWrap,.section{max-width:1260px}
+.heroWrap{padding-top:18px;padding-bottom:8px}
+.section{padding-top:64px;padding-bottom:64px}
+.sectionHeading{border-bottom:1px solid #d9e1db;padding-bottom:20px;margin-bottom:25px}
+.sectionHeading h2{font-size:clamp(33px,4vw,48px);letter-spacing:-.045em}
+.sectionLabel,.eyebrow{font-size:10px;letter-spacing:.16em}
+.button,.productAddButton{border-radius:6px;box-shadow:none!important}
+.button:hover{transform:none}
+.headerSearch,.headerAccount,.headerActions .orderButton{border-radius:6px;box-shadow:none}
+.headerActions .orderButton{background:#e8f0e9;border-color:#bfd0c3;color:#174b33}
+.headerActions .orderButton .orderCount{color:#174b33}
+@media(min-width:801px){
+  .navWrap nav{gap:2px;padding:0;border:0;border-radius:0;background:transparent}
+  .navWrap nav a{padding:10px 12px;border-radius:0;font-weight:650}
+  .navWrap nav a:hover,.navWrap nav a:focus-visible{background:transparent;box-shadow:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+}
+
+html[data-holiday-theme="default"] .heroSlider:not(.fullAdvertisement),
+html:not([data-holiday-theme]) .heroSlider:not(.fullAdvertisement){
+  min-height:480px;border-radius:12px;gap:30px;padding:54px 7%;
+  background:#e7eee9;color:#1a2c25;box-shadow:none;
+}
+html[data-holiday-theme="default"] .heroSlider:not(.fullAdvertisement) .heroPattern,
+html:not([data-holiday-theme]) .heroSlider:not(.fullAdvertisement) .heroPattern{display:none}
+.heroSlider:not(.fullAdvertisement) .heroCopy h1{font-size:clamp(43px,5.6vw,72px);line-height:1.02;margin:16px 0 20px}
+.heroSlider:not(.fullAdvertisement) .heroCopy h1 em{display:block;font-size:.72em;line-height:1.15}
+.heroSlider:not(.fullAdvertisement) .heroVisual{min-height:330px}
+.heroSlider:not(.fullAdvertisement) .visualHalo{width:min(29vw,320px);height:min(29vw,320px);background:#d1ded5;box-shadow:none}
+.heroSlider:not(.fullAdvertisement) .heroUploadedImage{max-height:350px;max-width:100%;object-fit:contain;filter:none}
+.heroSlider:not(.fullAdvertisement) .promoInfoCard{display:none}
+.heroSlider .sliderArrow{width:38px;height:38px;font-size:22px;background:#fff;border:1px solid #cad5cc;color:#183c2c;box-shadow:none}
+.heroSlider .sliderDots button.active{box-shadow:none}
+.heroSlider.fullAdvertisement{border-radius:12px;box-shadow:none;overflow:hidden}
+.fullAdvertisementLink picture,.fullAdvertisementLink img{display:block;width:100%;height:100%}
+.fullAdvertisementLink img{object-fit:contain}
+
+html[data-holiday-theme="default"] .categoryCard,
+html:not([data-holiday-theme]) .categoryCard{border-radius:8px;background:#f7f9f6;box-shadow:none}
+.categoryCard:hover{transform:none;box-shadow:none}
+.categoryIcon{border-radius:6px;background:#e4ede7}
+
+html[data-holiday-theme="default"] .productCard,
+html:not([data-holiday-theme]) .productCard{border-radius:10px;box-shadow:none;background:#fff}
+.productCard:hover{transform:none;box-shadow:0 5px 20px rgba(23,54,39,.08)}
+html[data-holiday-theme="default"] .productCard .productImage,
+html:not([data-holiday-theme]) .productCard .productImage{background:#f2f5f0!important}
+.productImage{height:280px}
+.productImage>.normalizedProductImage{display:block;width:100%;height:100%;object-fit:contain;object-position:center;opacity:1!important;transform:none!important;filter:none!important}
+.productImage .normalizedProductImage{padding:12px;box-sizing:border-box}
+.productImagePlaceholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#315748;background:#eef3ee;text-align:center}
+.productImagePlaceholder span{font-family:Georgia,serif;font-size:clamp(24px,2.6vw,34px);letter-spacing:.08em}
+.productImagePlaceholder small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#657c70}
+.heroBrandMark{width:min(100%,320px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #91aa9a;border-radius:50%;background:#dce8de;color:#244b38;text-align:center;position:relative;z-index:2}
+.heroBrandMark::before{content:"";position:absolute;inset:13px;border:1px solid #a7bdae;border-radius:50%}
+.heroBrandMark span,.heroBrandMark strong{font-family:Georgia,serif;font-weight:700;line-height:1;letter-spacing:.08em}
+.heroBrandMark span{font-size:clamp(32px,4vw,48px)}
+.heroBrandMark strong{font-size:clamp(29px,3.5vw,42px)}
+.heroBrandMark small{max-width:160px;margin-top:20px;font-size:11px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase}
+.productBody{display:flex;flex-direction:column;min-height:188px}
+.productBody h3{font-size:20px;line-height:1.2}
+.productBody p{line-height:1.45}
+.productAddButton{margin-top:auto}
+.badge{border-radius:4px;box-shadow:none}
+.mobileAccountLinks{display:none}
+
+html[data-holiday-theme="default"] .menuHero,
+html:not([data-holiday-theme]) .menuHero{border-radius:10px;background:#e7eee9;padding:52px 6%;color:#183c2c}
+.menuHero h1{font-size:clamp(37px,5vw,60px);line-height:1.04}
+.menuHero p{max-width:560px}
+
+@media(max-width:700px){
+  .navWrap{padding:10px 12px;gap:8px}
+  .headerActions{gap:6px;min-width:0}
+  .headerActions>.headerAccount,.headerActions>.headerAccountMenu{display:none}
+  .mobileAccountLinks{display:grid;gap:3px;border-top:1px solid #dce5df;padding-top:8px;margin-top:6px}
+  .navWrap nav.open{border-radius:10px;box-shadow:0 12px 30px rgba(23,54,39,.12)}
+  .headerActions .orderButton{min-width:68px}
+  .headerAccountMenu .headerAccount{padding:5px}
+  .headerAccountMenu .accountChevron{display:none}
+  .mobileMenuButton{flex:none}
+  .heroWrap{padding:10px 12px 0}
+  .section{padding:46px 16px}
+  .sectionHeading{display:block}
+  .sectionHeading p{margin-top:10px}
+  .heroSlider:not(.fullAdvertisement){display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;height:auto;min-height:0;padding:40px 22px 38px}
+  .heroSlider:not(.fullAdvertisement) .heroCopy{width:100%;min-width:0;padding:0}
+  .heroSlider:not(.fullAdvertisement) .heroCopy h1{font-size:clamp(38px,10vw,56px);overflow-wrap:break-word}
+  .heroSlider:not(.fullAdvertisement) .heroCopy>p{display:block;min-height:0;max-width:100%;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:break-word}
+  .heroSlider:not(.fullAdvertisement) .heroVisual{min-height:250px}
+  .heroSlider:not(.fullAdvertisement) .visualHalo{width:220px;height:220px}
+  .heroSlider:not(.fullAdvertisement) .heroUploadedImage{max-height:260px}
+  .heroSlider:not(.fullAdvertisement) .heroBrandMark{width:230px}
+  .heroSlider .sliderArrow.left{left:8px}.heroSlider .sliderArrow.right{right:8px}
+  .heroSlider.fullAdvertisement{height:auto;min-height:0;aspect-ratio:4/5}
+  .heroSlider.fullAdvertisement .fullAdvertisementLink{height:100%;width:100%}
+  .categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .productImage{height:clamp(155px,43vw,230px)!important}
+  .productImage .normalizedProductImage{padding:6px}
+  .productBody{padding:12px;min-height:190px}
+  .productBody h3{font-size:17px}
+  .productBody p{font-size:12px}
+  .productMeta{align-items:flex-start}.productMeta strong{white-space:nowrap;font-size:14px}
+  .menuHero{margin:10px 12px 0;padding:40px 26px!important}
+}
+@media(max-width:390px){.productGrid{grid-template-columns:1fr}.productImage{height:245px!important}}
+@media(prefers-reduced-motion:reduce){.productCard,.productImage img,.heroCopy,.heroVisual{animation:none!important;transition:none!important}}

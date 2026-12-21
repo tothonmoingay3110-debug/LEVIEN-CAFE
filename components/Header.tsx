@@ -48,6 +48,9 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
+            <div className="mobileAccountLinks">
+              {authenticated ? <Link href="/account" onClick={() => setMenuOpen(false)}>My Account</Link> : <><Link href="/account/sign-in" onClick={() => setMenuOpen(false)}>Sign In</Link><Link href="/account/sign-up" onClick={() => setMenuOpen(false)}>Create Account</Link></>}
+            </div>
           </nav>
 
           <div className="headerActions">
