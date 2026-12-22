@@ -89,7 +89,7 @@ export async function POST(request: Request) {
       await tx`revoke all on schema levien_migration from public`;
       await tx`revoke all on levien_migration.import_batches from public`;
       await tx`insert into levien_migration.import_batches(source_table,batch,payload,sha256,row_count)
-        values (${input.table as string},${Number(input.batch)},${payload}::jsonb,${hash},${(input.rows as unknown[]).length})
+        values (${input.table as string},${Number(input.batch)},${tx.json(JSON.parse(payload))},${hash},${(input.rows as unknown[]).length})
         on conflict(source_table,batch) do nothing`;
       const [stored] = await tx`select sha256 from levien_migration.import_batches where source_table=${input.table as string} and batch=${Number(input.batch)}`;
       if (stored.sha256 !== hash) throw new Error("Batch conflict");
