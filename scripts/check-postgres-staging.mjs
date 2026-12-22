@@ -12,6 +12,10 @@ for(const path of ['/api/admin/session','/api/catalog','/api/admin/catalog','/ap
  if(path==='/api/catalog'&&Array.isArray(data)){console.log(`Public menu products=${data[3]?.length}, categories=${data[1]?.length}`);if(JSON.stringify(data).includes('.supabase.co/storage/')){console.log('FAIL: Supabase image URL leaked');failures++}}
 }
 const unsupported=await fetch(base+'/api/admin/members',{headers:{Cookie:cookie}});console.log(`Members rejects unsupported GET: HTTP=${unsupported.status}`);if(unsupported.status!==405)failures++;
+if(process.argv.includes('--write-check')){
+ const r=await fetch(base+'/api/admin/migration-verify',{method:'POST',headers:{Cookie:cookie,Origin:base,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(120000)});
+ const result=await r.json().catch(()=>null);console.log(`Rollback integration HTTP=${r.status}; ${JSON.stringify(result)}`);if(!r.ok||!result?.verified||!result?.rolledBack)failures++;
+}
 const closed=await fetch(base+'/api/internal/migration-import',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});console.log(`Importer disabled HTTP=${closed.status}`);if(closed.status!==404)failures++;
 await fetch(base+'/api/admin/session',{method:'DELETE',headers:{Origin:base,Cookie:cookie}});
 if(failures)process.exitCode=1;
