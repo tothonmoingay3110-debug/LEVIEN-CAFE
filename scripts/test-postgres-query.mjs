@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const { PgQuery, identifier } = await import(process.env.LEVIEN_QUERY_TEST_MODULE || '../lib/postgres/query.ts');
+const { deferredImages } = await import(process.env.LEVIEN_MEDIA_TEST_MODULE || '../lib/postgres/media-url.ts');
 const empty = async () => [];
 test('identifiers reject SQL syntax', () => assert.throws(() => identifier('orders;drop table orders')));
 test('filter values remain parameters', () => {
@@ -34,4 +35,12 @@ test('OR handles nullable expiry and timestamp parameter', () => {
 test('head returns only count', async () => {
   const r = await new PgQuery('orders', async () => [{ _count: 5 }]).select('id', { count: 'exact', head: true });
   assert.equal(r.count, 5); assert.equal(r.data, null);
+});
+test('typed PostgreSQL arrays do not become JSONB',()=>{
+ const q=new PgQuery('sales_promotions',empty,{product_ids:'uuid[]'}).insert({product_ids:['12345678-1234-1234-1234-123456789012']}).compile();
+ assert.match(q.text,/::text::uuid\[\]/);assert.equal(q.values[0],'{"12345678-1234-1234-1234-123456789012"}');
+});
+test('legacy storage URLs are deferred without changing original records',()=>{
+ const original={image_url:'https://project.supabase.co/storage/v1/object/public/catalog-images/one.png',name:'Coffee',nested:[{image:'/api/media/local'}]};
+ const changed=deferredImages(original);assert.equal(changed.image_url,'/images/product-placeholder.svg');assert.equal(changed.nested[0].image,'/api/media/local');assert.notEqual(original.image_url,changed.image_url);assert.equal(changed.name,'Coffee');
 });

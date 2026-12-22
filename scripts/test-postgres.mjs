@@ -1,0 +1,10 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const output=mkdtempSync(join(tmpdir(),'levien-postgres-tests-'));
+const compile=spawnSync(process.execPath,[resolve('node_modules/typescript/bin/tsc'),'lib/postgres/query.ts','lib/postgres/auth-security.ts','lib/postgres/media-url.ts','--ignoreConfig','--target','ES2022','--module','commonjs','--esModuleInterop','--skipLibCheck','--types','node','--outDir',output],{stdio:'inherit'});
+if(compile.status!==0)process.exit(compile.status||1);
+const result=spawnSync(process.execPath,['--test','scripts/test-postgres-query.mjs','scripts/test-postgres-auth.mjs'],{stdio:'inherit',env:{...process.env,NODE_PATH:resolve('node_modules'),LEVIEN_QUERY_TEST_MODULE:pathToFileURL(join(output,'query.js')).href,LEVIEN_AUTH_TEST_MODULE:pathToFileURL(join(output,'auth-security.js')).href,LEVIEN_MEDIA_TEST_MODULE:pathToFileURL(join(output,'media-url.js')).href}});
+process.exitCode=result.status||0;

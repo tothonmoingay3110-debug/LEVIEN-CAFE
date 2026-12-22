@@ -3,6 +3,7 @@
   "version": "0.15.0",
   "private": true,
   "scripts": {
+    "test:postgres": "node scripts/test-postgres.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
