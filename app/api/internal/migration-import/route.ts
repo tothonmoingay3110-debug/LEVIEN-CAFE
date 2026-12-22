@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import postgres from "postgres";
+import migrationSchema from "@/lib/postgres/migration-schema.json";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) {
     return new Response(null, { status: 415, headers });
   }
-  let input: { table?: unknown; batch?: unknown; rows?: unknown };
+  let input: { operation?: unknown; table?: unknown; batch?: unknown; rows?: unknown };
   try {
     const reader = request.body?.getReader();
     if (!reader) throw new Error();
@@ -39,6 +40,36 @@ export async function POST(request: Request) {
     }
     input = JSON.parse(Buffer.concat(chunks).toString("utf8"));
   } catch { return new Response(null, { status: 400, headers }); }
+  if (input.operation === "restore-schema") {
+    try {
+      const sql = connection ||= postgres(process.env.DATABASE_URL, { max: 1, connect_timeout: 10, idle_timeout: 20, prepare: false });
+      const counts = await sql.begin(async tx => {
+        await tx`set local statement_timeout = '60s'`;
+        await tx`select pg_advisory_xact_lock(742912, 1)`;
+        const existing = await tx`select 1 from pg_tables where schemaname in ('public','auth') limit 1`;
+        if (existing.length) throw new Error("Target schemas must be empty");
+        const totals = await tx`select source_table,sum(row_count)::integer as rows from levien_migration.import_batches group by source_table`;
+        const expected = new Map(totals.map(t => [String(t.source_table), Number(t.rows)]));
+        if (migrationSchema.tables.some(name => !expected.has(name))) throw new Error("Missing archived table");
+        for (const statement of migrationSchema.prepare) await tx.unsafe(statement);
+        for (const statement of migrationSchema.restore) await tx.unsafe(statement);
+        for (const statement of migrationSchema.finalize) await tx.unsafe(statement);
+        let records = 0;
+        for (const name of migrationSchema.tables) {
+          const identifier = name.split('.').map(p => '"' + p.replaceAll('"', '""') + '"').join('.');
+          const [result] = await tx.unsafe(`select count(*)::integer as count from ${identifier}`);
+          if (Number(result.count) !== expected.get(name)) throw new Error("Restored count mismatch");
+          records += Number(result.count);
+        }
+        return { tables: migrationSchema.tables.length, records };
+      });
+      return Response.json({ restored: true, ...counts }, { headers });
+    } catch (error) {
+      const code = typeof error === 'object' && error && 'code' in error ? String(error.code) : 'RESTORE_ABORTED';
+      console.error("Schema restore rolled back", { code });
+      return Response.json({ restored: false, code }, { status: 503, headers });
+    }
+  }
   if (typeof input.table !== "string" || !/^(public|auth|storage)\.[a-z_][a-z0-9_]*$/.test(input.table) ||
       !Number.isSafeInteger(input.batch) || Number(input.batch) < 0 || !Array.isArray(input.rows) || input.rows.length > 100 ||
       input.rows.some(row => !row || typeof row !== "object" || Array.isArray(row))) {
