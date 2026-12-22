@@ -20,6 +20,7 @@
     "@supabase/ssr": "latest",
     "@supabase/supabase-js": "latest",
     "@vinext/cloudflare": "^1.0.1",
+    "bcryptjs": "3.0.2",
     "next": "^16.3.6",
     "postgres": "3.4.7",
     "qrcode": "^1.5.4",
