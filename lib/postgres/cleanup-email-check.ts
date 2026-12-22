@@ -1,5 +1,6 @@
 // Temporary, exact-fixture cleanup. Runs only inside the private Vibe network.
 import postgres from 'postgres';
+import schema from './migration-schema.json';
 export async function cleanupEmailCheck() {
 const email = 'delivered+levien-migration-auth-20261222@resend.dev';
 if (!process.env.DATABASE_URL || process.env.DATABASE_PROVIDER !== 'postgres') throw new Error('Private PostgreSQL configuration required.');
@@ -24,5 +25,12 @@ try {
     await tx`delete from auth.users where id=${user.id} and lower(email)=${email}`;
     console.log('Auth email-check cleanup: exact test user and cascading auth/profile records removed.');
   });
+  const checks: Record<string,{rows:number;checksum:string}> = {};
+  for (const table of schema.tables) {
+    if (!/^(public|auth)\.[a-z_]+$/.test(table)) throw new Error('Unexpected verification table.');
+    const [result] = await sql.unsafe(`select count(*)::int as rows, md5(coalesce(string_agg(to_jsonb(t)::text,E'\\n' order by to_jsonb(t)::text),'')) as checksum from ${table} t`);
+    checks[table] = { rows: result.rows, checksum: result.checksum };
+  }
+  console.log('[MIGRATION-DATA-CHECK] '+JSON.stringify(checks));
 } finally { await sql.end(); }
 }
