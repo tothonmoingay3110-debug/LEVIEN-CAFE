@@ -28,28 +28,31 @@ const requireValue = (name) => {
   return value;
 };
 
-const supabaseUrl = requireValue("NEXT_PUBLIC_SUPABASE_URL");
-const publishableKey = requireValue("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY");
-const serviceRoleKey = requireValue("SUPABASE_SERVICE_ROLE_KEY");
+const databaseUrl = requireValue("DATABASE_URL");
+if (process.env.DATABASE_PROVIDER !== 'postgres') failures.push('DATABASE_PROVIDER must be postgres.');
 requireValue("ADMIN_USERNAME");
 const adminPassword = requireValue("ADMIN_PASSWORD");
 const sessionSecret = requireValue("ADMIN_SESSION_SECRET");
 const siteUrl = requireValue("NEXT_PUBLIC_SITE_URL");
-const stripeKey = requireValue("STRIPE_SECRET_KEY");
-const stripeWebhookSecret = requireValue("STRIPE_WEBHOOK_SECRET");
+const paymentsEnabled = process.env.NEXT_PUBLIC_ENABLE_ONLINE_ORDER_PAYMENT === 'true' || process.env.NEXT_PUBLIC_ENABLE_ONLINE_GIFT_CARD_PURCHASE === 'true';
+const stripeKey = paymentsEnabled ? requireValue("STRIPE_SECRET_KEY") : '';
+const stripeWebhookSecret = paymentsEnabled ? requireValue("STRIPE_WEBHOOK_SECRET") : '';
 const giftCardEncryptionKey = requireValue("GIFT_CARD_ENCRYPTION_KEY");
 requireValue("RESEND_API_KEY");
 requireValue("GIFT_CARD_FROM_EMAIL");
+for (const key of ['NOTIFICATION_FROM_EMAIL','CONTACT_TO_EMAIL','EVENT_BOOKING_TO_EMAIL','EVENT_BOOKING_FROM_EMAIL']) {
+  const value = requireValue(key);
+  if (value && /example\.(invalid|com)|your-domain\.example/i.test(value)) failures.push(`${key} must not use a placeholder address.`);
+}
+if (!process.env.AUTH_FROM_EMAIL && !process.env.NOTIFICATION_FROM_EMAIL) failures.push('Account verification requires AUTH_FROM_EMAIL or NOTIFICATION_FROM_EMAIL.');
+if (process.env.LEVIEN_MIGRATION_ENABLED === 'true' || process.env.LEVIEN_MIGRATION_VERIFY_ENABLED === 'true') failures.push('Temporary migration endpoints must be disabled before production cutover.');
 
 try {
-  if (supabaseUrl && new URL(supabaseUrl).protocol !== "https:") {
-    failures.push("NEXT_PUBLIC_SUPABASE_URL must use HTTPS.");
+  if (databaseUrl && !['postgres:','postgresql:'].includes(new URL(databaseUrl).protocol)) {
+    failures.push("DATABASE_URL must be a PostgreSQL connection URI.");
   }
 } catch {
-  failures.push("NEXT_PUBLIC_SUPABASE_URL is not a valid URL.");
-}
-if (publishableKey && serviceRoleKey && publishableKey === serviceRoleKey) {
-  failures.push("The public and service-role Supabase keys must be different.");
+  failures.push("DATABASE_URL is not a valid URI.");
 }
 if (adminPassword && adminPassword.length < 8) {
   failures.push("ADMIN_PASSWORD must contain at least 8 characters for production.");
@@ -74,8 +77,8 @@ if (giftCardEncryptionKey) {
   try { byteLength = /^[0-9a-f]{64}$/i.test(giftCardEncryptionKey) ? Buffer.from(giftCardEncryptionKey, "hex").length : Buffer.from(giftCardEncryptionKey, "base64").length; } catch {}
   if (byteLength !== 32) failures.push("GIFT_CARD_ENCRYPTION_KEY must decode to exactly 32 bytes.");
 }
-if (Object.keys(process.env).some((key) => key.startsWith("NEXT_PUBLIC_") && key.includes("SERVICE_ROLE"))) {
-  failures.push("A service-role key must never use the NEXT_PUBLIC_ prefix.");
+if (Object.keys(process.env).some((key) => key.startsWith("NEXT_PUBLIC_") && /DATABASE_URL|DB_PASSWORD|SERVICE_ROLE|RESEND_API_KEY|STRIPE_SECRET|SESSION_SECRET/.test(key))) {
+  failures.push("Server credentials must never use the NEXT_PUBLIC_ prefix.");
 }
 
 const gitignore = existsSync(resolve(".gitignore")) ? readFileSync(resolve(".gitignore"), "utf8") : "";
