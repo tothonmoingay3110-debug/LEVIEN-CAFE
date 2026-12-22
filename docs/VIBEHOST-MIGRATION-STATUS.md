@@ -24,8 +24,8 @@
 
 1. Supply Resend credentials and real verified sender/recipient configuration on Vibe Host. `RESEND_API_KEY` is absent and existing email addresses are placeholders. Real sign-up/recovery currently fails closed with `Account email delivery is not configured.` No signup/verification delivery end-to-end claim is made.
 2. Online payment/gift-card purchasing remains disabled as configured. If enabling, supply Stripe secret/webhook keys and test webhooks before enabling either public flag. No live/test charge has been performed.
-3. Deploy the cleanup commit removing migration/fixture endpoints and confirm they return 404. Ensure both migration enable flags remain false.
-4. Repeat smoke/read-only/browser checks on the final deployed commit. Fixture tests are historical evidence; their endpoints are intentionally removed, not production features.
+3. Cleanup deployment `af2a21c` is verified: migration/fixture endpoints return 404; both migration enable flags remain false. Keep these endpoints removed.
+4. Smoke and authenticated read checks pass again on `af2a21c`. Expanded browser checks cover 12 public/account routes at 1440px and 390px with zero Supabase requests, page errors or broken images. They detected mobile registration overflow caused by intrinsic-width name inputs; the regression check now fails on overflow and broken images. Recheck the CSS fix after deployment. Fixture tests are historical evidence; their endpoints are intentionally removed, not production features.
 5. Confirm current source/target business data at cutover, take a target backup, and perform domain/HTTPS cutover only with authorized DNS access. The production domain has NOT been moved in this task.
 
 ## Operational notes
@@ -35,3 +35,4 @@
 - Order SSE polls revisions in PostgreSQL; streams reconnect at 60 seconds to recheck route authorization. Catalog refreshes while visible.
 - Uploaded images are bytea records in `levien_assets.images`, so database backups must include that schema plus `auth.web_sessions`/`auth.web_tokens` when appropriate. Backups contain sensitive data; keep private and verify restoration.
 - Test fixture code and migration import endpoints must never be re-enabled on production. Migration metadata under `lib/postgres` contains schema only, no customer data.
+- Cloudflare read-only OAuth confirms the zone currently has no Worker routes. DNS still points the apex to proxied `100::`; Vibe Host reports no attached custom domains. Do not change DNS until Vibe domain attachment, TLS and final data consistency are ready. Resend OAuth still requires authorization; no API key has been obtained.
