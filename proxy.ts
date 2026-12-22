@@ -12,6 +12,7 @@ function withSecurityHeaders(response: NextResponse) {
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
+  if (process.env.DATABASE_PROVIDER === 'postgres') return withSecurityHeaders(response);
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return withSecurityHeaders(response);

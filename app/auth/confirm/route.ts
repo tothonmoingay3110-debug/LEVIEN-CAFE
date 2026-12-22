@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   if (tokenHash && type) {
     const supabase = await createClient();
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
-    if (!error) return NextResponse.redirect(new URL("/account", url.origin));
+    if (!error) return NextResponse.redirect(new URL(process.env.DATABASE_PROVIDER === 'postgres' && (type === 'recovery' || type === 'invite') ? "/account/reset-password" : "/account", url.origin));
   }
   return NextResponse.redirect(new URL("/account/sign-in?error=confirmation", url.origin));
 }
