@@ -1,4 +1,5 @@
 import { createAdminClient } from "./admin";
+import { postgresOrderStream } from '@/lib/postgres/order-stream';
 
 type OrderStreamOptions = {
   filter?: string;
@@ -6,6 +7,7 @@ type OrderStreamOptions = {
 };
 
 export function createOrderEventStream(request: Request, options: OrderStreamOptions) {
+  if (process.env.DATABASE_PROVIDER === 'postgres') return postgresOrderStream(request, options.filter);
   const encoder = new TextEncoder();
   const supabase = createAdminClient();
   let cleanup = () => {};

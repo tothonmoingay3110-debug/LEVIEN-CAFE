@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { isSameOriginRequest, requestBodyExceeds } from "@/lib/request-security";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStaffAccess, getStaffSession } from "@/lib/staff-auth";
+import { saveImage } from '@/lib/postgres/assets';
 
 const BUCKET = "catalog-images";
 const scopes = new Set(["product", "topping", "combo", "promotion", "promotionAd", "promotionMobile", "logo", "about", "avatar", "reward"]);
@@ -37,6 +38,10 @@ export async function POST(request: Request) {
     }
 
     const path = `${scope}/${randomUUID()}.${extension}`;
+    if (process.env.DATABASE_PROVIDER === 'postgres') {
+      const url = await saveImage(Buffer.from(await file.arrayBuffer()), file.type);
+      return NextResponse.json({ url }, { status: 201 });
+    }
     const supabase = createAdminClient();
     const { error } = await supabase.storage.from(BUCKET).upload(path, await file.arrayBuffer(), {
       contentType: file.type,
