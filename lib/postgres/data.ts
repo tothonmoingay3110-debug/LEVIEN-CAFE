@@ -22,12 +22,12 @@ const functions = new Map(schema.finalize.flatMap(statement => {
   const argumentsByName = Object.fromEntries([...statement.split('\n')[0].matchAll(/(?:\(|, )([a-z_][a-z0-9_]*) (uuid\[\]|text\[\]|jsonb|json|uuid|integer|numeric|text|date|boolean|timestamp with time zone)(?=,|\)| DEFAULT)/g)].map(match => [match[1],match[2]]));
   return name ? [[name, { table: /RETURNS TABLE\(/.test(statement), argumentsByName }] as const] : [];
 }));
-export function createPostgresDataClient() {
+export function createPostgresDataClient(executor?: Pick<ReturnType<typeof postgres>, 'unsafe'>) {
   return {
     from(table: string) {
       if (!publicTables.has(table)) throw new Error("Unknown application table");
       return new PgQuery(table, async (text, values) => {
-        const result = await database().unsafe(text, values as never[]);
+        const result = await (executor || database()).unsafe(text, values as never[]);
         return [...result] as Row[];
       }, (columnTypes as Record<string, Record<string, string>>)[table]);
     },
@@ -46,7 +46,7 @@ export function createPostgresDataClient() {
           return `${identifier(key)} => $${values.length}::text::${type}`;
         });
         const call = `public.${identifier(name)}(${parameters.join(',')})`;
-        const result = await database().unsafe(signature.table ? `SELECT * FROM ${call}` : `SELECT ${call} AS value`, values as never[]);
+        const result = await (executor || database()).unsafe(signature.table ? `SELECT * FROM ${call}` : `SELECT ${call} AS value`, values as never[]);
         return { data: signature.table ? [...result] : result[0]?.value ?? null, error: null };
       } catch (error) {
         return { data: null, error: { message: error instanceof Error ? error.message : "Database function failed", code: typeof error === 'object' && error && 'code' in error ? String(error.code) : undefined } };
