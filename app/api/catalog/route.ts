@@ -1,12 +1,7 @@
 import { database } from '@/lib/postgres/data';
+import { deferredImages } from '@/lib/postgres/media-url';
 export const dynamic = 'force-dynamic';
 const headers = { 'Cache-Control': 'no-store' };
-function images(value: unknown): unknown {
-  if (typeof value === 'string' && /^https:\/\/[^/]+\.supabase\.co\/storage\//i.test(value)) return '/images/product-placeholder.svg';
-  if (Array.isArray(value)) return value.map(images);
-  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, images(child)]));
-  return value;
-}
 export async function GET() {
   if (process.env.DATABASE_PROVIDER !== 'postgres') return new Response(null, { status: 404 });
   try {
@@ -21,6 +16,6 @@ export async function GET() {
       sql`select l.combo_id,l.product_id,l.position from public.combo_products l join public.combos c on c.id=l.combo_id join public.products p on p.id=l.product_id where c.active=true and p.active=true order by l.position`,
       sql`select * from public.promotions where active=true and (starts_on is null or starts_on<=current_date) and (ends_on is null or ends_on>=current_date) order by sort_order`,
     ]);
-    return Response.json(images([content[0] || null, [...categories], [...toppings], [...products], [...productToppings], [...combos], [...comboProducts], [...promotions]]), { headers });
+    return Response.json(deferredImages([content[0] || null, [...categories], [...toppings], [...products], [...productToppings], [...combos], [...comboProducts], [...promotions]]), { headers });
   } catch { return Response.json({ error: 'Unable to load menu.' }, { status: 503, headers }); }
 }

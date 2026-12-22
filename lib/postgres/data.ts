@@ -3,6 +3,7 @@ import postgres from "postgres";
 import schema from "./migration-schema.json";
 import { PgQuery, identifier, type Row } from "./query";
 import columnTypes from './column-types.json';
+import { deferredImages } from './media-url';
 
 let pool: ReturnType<typeof postgres> | undefined;
 export function database() {
@@ -28,7 +29,7 @@ export function createPostgresDataClient(executor?: Pick<ReturnType<typeof postg
       if (!publicTables.has(table)) throw new Error("Unknown application table");
       return new PgQuery(table, async (text, values) => {
         const result = await (executor || database()).unsafe(text, values as never[]);
-        return [...result] as Row[];
+        return deferredImages([...result] as Row[]);
       }, (columnTypes as Record<string, Record<string, string>>)[table]);
     },
     async rpc(name: string, args: Record<string, unknown> = {}) {
@@ -47,7 +48,7 @@ export function createPostgresDataClient(executor?: Pick<ReturnType<typeof postg
         });
         const call = `public.${identifier(name)}(${parameters.join(',')})`;
         const result = await (executor || database()).unsafe(signature.table ? `SELECT * FROM ${call}` : `SELECT ${call} AS value`, values as never[]);
-        return { data: signature.table ? [...result] : result[0]?.value ?? null, error: null };
+        return { data: deferredImages(signature.table ? [...result] : result[0]?.value ?? null), error: null };
       } catch (error) {
         return { data: null, error: { message: error instanceof Error ? error.message : "Database function failed", code: typeof error === 'object' && error && 'code' in error ? String(error.code) : undefined } };
       }
