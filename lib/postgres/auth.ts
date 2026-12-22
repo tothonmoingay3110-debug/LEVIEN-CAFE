@@ -2,6 +2,8 @@ import "server-only";
 import { cookies } from "next/headers";
 import { database } from "./data";
 import { AUTH_COOKIE, SESSION_SECONDS, issueToken, tokenHash, validToken, verifyPassword, hashPassword } from "./auth-security";
+import { authEmailSettings, sendAccountLink } from "./auth-email";
+import { randomUUID } from "node:crypto";
 
 type AuthRow = { id: string; email: string; email_confirmed_at: string | null; encrypted_password: string; raw_user_meta_data: Record<string, unknown>; banned_until: string | null; deleted_at: string | null };
 export type LocalUser = { id: string; email: string; email_confirmed_at: string | null; user_metadata: Record<string, unknown> };
@@ -60,4 +62,69 @@ export async function localUpdatePassword(password: string, currentPassword?: st
     await tx`delete from auth.web_sessions where user_id=${user.id}`;
   });
   await startSession(user.id); return user;
+}
+
+function normalizeEmail(value: string) {
+  const email = value.trim().toLowerCase();
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Invalid email address.');
+  return email;
+}
+export async function localCreateUser(input: { email: string; password: string; email_confirm?: boolean; user_metadata?: Record<string, unknown> }) {
+  const email = normalizeEmail(input.email), hash = await hashPassword(input.password), id = randomUUID();
+  const rows = await database()<AuthRow[]>`insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
+    values (${id},'authenticated','authenticated',${email},${hash},${input.email_confirm ? new Date().toISOString() : null},'{"provider":"email","providers":["email"]}'::jsonb,${database().json(JSON.parse(JSON.stringify(input.user_metadata || {})))},now(),now()) returning *`;
+  return userView(rows[0]);
+}
+async function emailToken(userId: string, email: string, purpose: 'signup' | 'recovery' | 'invite') {
+  authEmailSettings(); await ensureTables(); const token = issueToken(), hash = tokenHash(token);
+  await database().begin(async tx => {
+    await tx`update auth.web_tokens set consumed_at=now() where user_id=${userId} and purpose=${purpose} and consumed_at is null`;
+    await tx`insert into auth.web_tokens(token_hash,user_id,purpose,expires_at) values (${hash},${userId},${purpose},now()+interval '1 hour')`;
+  });
+  try { await sendAccountLink(email, token, purpose); }
+  catch (error) { await database()`delete from auth.web_tokens where token_hash=${hash}`; throw error; }
+}
+export async function localSignUp(input: { email: string; password: string; metadata: Record<string, unknown> }) {
+  authEmailSettings(); const email = normalizeEmail(input.email);
+  const [existing] = await database()<AuthRow[]>`select * from auth.users where lower(email)=${email} limit 1`;
+  if (existing) { if (!existing.email_confirmed_at && available(existing)) await emailToken(existing.id, email, 'signup'); return null; }
+  const user = await localCreateUser({ email, password: input.password, user_metadata: { ...input.metadata, account_type: 'customer' } });
+  await emailToken(user.id, email, 'signup'); return null;
+}
+export async function localRecovery(emailInput: string) {
+  authEmailSettings(); const email = normalizeEmail(emailInput);
+  const [row] = await database()<AuthRow[]>`select * from auth.users where lower(email)=${email} limit 1`;
+  if (row && available(row)) await emailToken(row.id, email, 'recovery');
+}
+export async function localVerifyToken(token: string, purpose: string) {
+  if (!validToken(token) || !['signup', 'recovery', 'invite'].includes(purpose)) throw new Error('Invalid or expired confirmation link.');
+  await ensureTables();
+  const user = await database().begin(async tx => {
+    const [link] = await tx`select * from auth.web_tokens where token_hash=${tokenHash(token)} and purpose=${purpose} and consumed_at is null and expires_at>now() for update`;
+    if (!link) throw new Error('Invalid or expired confirmation link.');
+    const [row] = await tx<AuthRow[]>`select * from auth.users where id=${link.user_id} for update`;
+    if (!row || !available(row)) throw new Error('Account unavailable.');
+    await tx`update auth.web_tokens set consumed_at=now() where token_hash=${tokenHash(token)}`;
+    await tx`update auth.users set email_confirmed_at=coalesce(email_confirmed_at,now()),updated_at=now() where id=${row.id}`;
+    await tx`update public.customer_profiles set email_verified_at=coalesce(email_verified_at,now()) where auth_user_id=${row.id}`;
+    return row.id;
+  });
+  await startSession(user, purpose !== 'signup'); return localSession();
+}
+export async function localAdminUpdateUser(userId: string, input: { password?: string; user_metadata?: Record<string, unknown> }) {
+  const hash = input.password ? await hashPassword(input.password) : null;
+  await database().begin(async tx => {
+    if (hash) { await tx`update auth.users set encrypted_password=${hash},updated_at=now() where id=${userId}`; await tx`delete from auth.web_sessions where user_id=${userId}`; }
+    if (input.user_metadata) await tx`update auth.users set raw_user_meta_data=coalesce(raw_user_meta_data,'{}'::jsonb)||${tx.json(JSON.parse(JSON.stringify(input.user_metadata)))},updated_at=now() where id=${userId}`;
+  });
+  const [row] = await database()<AuthRow[]>`select * from auth.users where id=${userId}`;
+  if (!row) throw new Error('User not found.'); return userView(row);
+}
+export async function localAdminDeleteUser(id: string) { await database()`delete from auth.users where id=${id}`; }
+export async function localInvite(emailInput: string, metadata: Record<string, unknown>) {
+  authEmailSettings(); const email = normalizeEmail(emailInput);
+  const [existing] = await database()<AuthRow[]>`select * from auth.users where lower(email)=${email} limit 1`;
+  const user = existing ? userView(existing) : await localCreateUser({ email, password: issueToken()+'aA1!', user_metadata: metadata });
+  if (existing && !available(existing)) throw new Error('Account unavailable.');
+  await emailToken(user.id, email, 'invite'); return user;
 }
