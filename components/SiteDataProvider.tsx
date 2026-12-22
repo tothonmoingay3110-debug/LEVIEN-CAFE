@@ -174,6 +174,10 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
     };
     let unsubscribeRealtime = () => {};
     try {
+      if (process.env.NEXT_PUBLIC_DATABASE_PROVIDER === 'postgres') {
+        const timer = setInterval(() => { if (document.visibilityState === 'visible') scheduleRefresh(); }, 5000);
+        unsubscribeRealtime = () => clearInterval(timer);
+      } else {
       const supabase = createClient();
       const channel = [
         "site_content", "categories", "toppings", "products",
@@ -187,6 +191,7 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         supabase.channel("storefront-catalog-sync"),
       ).subscribe();
       unsubscribeRealtime = () => void supabase.removeChannel(channel);
+      }
     } catch (error) {
       console.warn("Unable to start Supabase catalog sync:", error);
     }
