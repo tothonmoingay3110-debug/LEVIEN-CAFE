@@ -2,6 +2,7 @@ import "server-only";
 import postgres from "postgres";
 import schema from "./migration-schema.json";
 import { PgQuery, identifier, type Row } from "./query";
+import columnTypes from './column-types.json';
 
 let pool: ReturnType<typeof postgres> | undefined;
 export function database() {
@@ -18,7 +19,8 @@ export function database() {
 const publicTables = new Set(schema.tables.filter(name => name.startsWith('public.')).map(name => name.slice(7)));
 const functions = new Map(schema.finalize.flatMap(statement => {
   const name = statement.match(/^CREATE OR REPLACE FUNCTION public\.([a-z_][a-z0-9_]*)\(/)?.[1];
-  return name ? [[name, /RETURNS TABLE\(/.test(statement)] as const] : [];
+  const argumentsByName = Object.fromEntries([...statement.split('\n')[0].matchAll(/(?:\(|, )([a-z_][a-z0-9_]*) (uuid\[\]|text\[\]|jsonb|json|uuid|integer|numeric|text|date|boolean|timestamp with time zone)(?=,|\)| DEFAULT)/g)].map(match => [match[1],match[2]]));
+  return name ? [[name, { table: /RETURNS TABLE\(/.test(statement), argumentsByName }] as const] : [];
 }));
 export function createPostgresDataClient() {
   return {
@@ -27,20 +29,25 @@ export function createPostgresDataClient() {
       return new PgQuery(table, async (text, values) => {
         const result = await database().unsafe(text, values as never[]);
         return [...result] as Row[];
-      });
+      }, (columnTypes as Record<string, Record<string, string>>)[table]);
     },
     async rpc(name: string, args: Record<string, unknown> = {}) {
       try {
         if (!functions.has(name)) throw new Error("Unknown application function");
-        const values: unknown[] = [];
+        const values: unknown[] = []; const signature = functions.get(name)!;
         const parameters = Object.entries(args).map(([key, value]) => {
-          const object = value !== null && typeof value === 'object';
-          values.push(object ? JSON.stringify(value) : value);
-          return `${identifier(key)} => $${values.length}${object ? '::text::jsonb' : ''}`;
+          const type = signature.argumentsByName[key]; if (!type) throw new Error('Unknown function argument');
+          let encoded = value;
+          if (type.endsWith('[]') && value !== null) {
+            if (!Array.isArray(value)) throw new Error('Expected array argument');
+            encoded = '{' + value.map(v => v === null ? 'NULL' : '"'+String(v).replaceAll('\\','\\\\').replaceAll('"','\\"')+'"').join(',') + '}';
+          } else if ((type === 'jsonb' || type === 'json') && value !== null) encoded = JSON.stringify(value);
+          values.push(encoded);
+          return `${identifier(key)} => $${values.length}::text::${type}`;
         });
         const call = `public.${identifier(name)}(${parameters.join(',')})`;
-        const result = await database().unsafe(functions.get(name) ? `SELECT * FROM ${call}` : `SELECT ${call} AS value`, values as never[]);
-        return { data: functions.get(name) ? [...result] : result[0]?.value ?? null, error: null };
+        const result = await database().unsafe(signature.table ? `SELECT * FROM ${call}` : `SELECT ${call} AS value`, values as never[]);
+        return { data: signature.table ? [...result] : result[0]?.value ?? null, error: null };
       } catch (error) {
         return { data: null, error: { message: error instanceof Error ? error.message : "Database function failed", code: typeof error === 'object' && error && 'code' in error ? String(error.code) : undefined } };
       }

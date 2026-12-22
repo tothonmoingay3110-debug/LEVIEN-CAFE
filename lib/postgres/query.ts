@@ -13,7 +13,7 @@ export class PgQuery implements PromiseLike<QueryResult> {
   private ordering: string[] = []; private take?: number; private skip = 0;
   private singular = ''; private wantsRows = true; private countExact = false; private head = false;
   private conflicts = ''; private executed?: Promise<QueryResult>;
-  constructor(private table: string, private execute: Execute) { identifier(table); }
+  constructor(private table: string, private execute: Execute, private columnTypes: Record<string, string> = {}) { identifier(table); }
   select(columns = '*', options?: { count?: string; head?: boolean }) {
     this.columns = columns === '*' ? '*' : columns.split(',').map(c => identifier(c.trim())).join(',');
     this.wantsRows = true; this.countExact = options?.count === 'exact'; this.head = options?.head === true; return this;
@@ -48,18 +48,26 @@ export class PgQuery implements PromiseLike<QueryResult> {
   compile() {
     const values: unknown[] = [];
     const bind = (value: unknown) => { values.push(value); return '$' + values.length; };
-    const encode = (value: unknown) => value && typeof value === 'object' ? bind(JSON.stringify(value)) + '::text::jsonb' : bind(value);
+    const encode = (value: unknown, column: string) => {
+      const type = this.columnTypes[column];
+      if (value !== null && type?.endsWith('[]')) {
+        if (!Array.isArray(value) || !['uuid[]','text[]'].includes(type)) throw new Error('Invalid array value');
+        const array = '{' + value.map(v => v === null ? 'NULL' : '"' + String(v).replaceAll('\\','\\\\').replaceAll('"','\\"') + '"').join(',') + '}';
+        return bind(array) + '::text::' + type;
+      }
+      return value && typeof value === 'object' ? bind(JSON.stringify(value)) + '::text::jsonb' : bind(value);
+    };
     const table = 'public.' + identifier(this.table); let text: string;
     if (this.mode === 'insert') {
       if (!this.records.length) throw new Error('Empty insert');
       const keys = [...new Set(this.records.flatMap(row => Object.keys(row).filter(k => row[k] !== undefined)))];
       if (!keys.length) throw new Error('Empty insert record');
-      text = `INSERT INTO ${table} (${keys.map(identifier).join(',')}) VALUES ` + this.records.map(row => '(' + keys.map(k => row[k] === undefined ? 'DEFAULT' : encode(row[k])).join(',') + ')').join(',');
+      text = `INSERT INTO ${table} (${keys.map(identifier).join(',')}) VALUES ` + this.records.map(row => '(' + keys.map(k => row[k] === undefined ? 'DEFAULT' : encode(row[k], k)).join(',') + ')').join(',');
       if (this.conflicts) { const conflict = this.conflicts.split(',').map(x => x.trim()); const updates = keys.filter(k => !conflict.includes(k)); text += ` ON CONFLICT (${conflict.map(identifier).join(',')}) ` + (updates.length ? 'DO UPDATE SET ' + updates.map(k => `${identifier(k)}=EXCLUDED.${identifier(k)}`).join(',') : 'DO NOTHING'); }
     } else if (this.mode === 'update') {
       if (!this.filters.length) throw new Error('Unfiltered update refused');
       const entries = Object.entries(this.records[0]).filter(([, v]) => v !== undefined); if (!entries.length) throw new Error('Empty update');
-      text = `UPDATE ${table} SET ` + entries.map(([k, v]) => identifier(k) + '=' + encode(v)).join(',');
+      text = `UPDATE ${table} SET ` + entries.map(([k, v]) => identifier(k) + '=' + encode(v,k)).join(',');
     } else if (this.mode === 'delete') { if (!this.filters.length) throw new Error('Unfiltered delete refused'); text = `DELETE FROM ${table}`; }
     else text = `SELECT ${this.head ? 'count(*)::integer AS _count' : this.columns + (this.countExact ? ',count(*) OVER()::integer AS _count' : '')} FROM ${table}`;
     if (this.mode !== 'insert' && this.filters.length) text += ' WHERE ' + this.filters.map(f => f(bind)).join(' AND ');
