@@ -6,7 +6,6 @@
     "test:postgres": "node scripts/test-postgres.mjs",
     "dev": "next dev",
     "build": "next build",
-    "prestart": "node scripts/cleanup-auth-email-check.mjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit --incremental false",

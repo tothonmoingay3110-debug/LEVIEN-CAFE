@@ -1,5 +1,6 @@
 // Temporary, exact-fixture cleanup. Runs only inside the private Vibe network.
 import postgres from 'postgres';
+export async function cleanupEmailCheck() {
 const email = 'delivered+levien-migration-auth-20261222@resend.dev';
 if (!process.env.DATABASE_URL || process.env.DATABASE_PROVIDER !== 'postgres') throw new Error('Private PostgreSQL configuration required.');
 const sql = postgres(process.env.DATABASE_URL, { max: 1, prepare: false, connect_timeout: 10 });
@@ -24,3 +25,4 @@ try {
     console.log('Auth email-check cleanup: exact test user and cascading auth/profile records removed.');
   });
 } finally { await sql.end(); }
+}
