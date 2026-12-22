@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +19,7 @@ function CountCard({ label, value }: CountCardProps) {
 
 export default async function SupabaseTestPage() {
   try {
-    const supabase = await createClient();
+    const supabase = createAdminClient();
 
     const [contentResult, categoryResult, productResult, toppingResult, promotionResult, comboResult] = await Promise.all([
       supabase
@@ -53,7 +53,7 @@ export default async function SupabaseTestPage() {
           <span style={styles.badge}>Sprint 5.2</span>
           <h1 style={styles.title}>Catalog connected</h1>
           <p style={styles.success}>
-            Website catalog and public RLS policies are working with Supabase.
+            Website catalog is connected to PostgreSQL on Vibe Host.
           </p>
 
           <div style={styles.countGrid}>

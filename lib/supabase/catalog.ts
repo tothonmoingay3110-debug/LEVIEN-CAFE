@@ -1,4 +1,3 @@
-import { createClient } from "@/lib/supabase/client";
 import type { Combo, Product, Promotion } from "@/types";
 import { normalizeHolidayTheme, type HolidayTheme } from "@/lib/holiday-theme";
 
@@ -51,26 +50,15 @@ const stringValue = (value: unknown, fallback = "") =>
   typeof value === "string" ? value : fallback;
 
 export async function readSupabaseCatalog(): Promise<SupabaseCatalog | null> {
-  const local = process.env.NEXT_PUBLIC_DATABASE_PROVIDER === 'postgres';
-  const supabase = local ? null : createClient();
   const localResults = async () => {
     const response = await fetch('/api/catalog', { cache: 'no-store' });
     if (!response.ok) throw new Error('Unable to load menu.');
     const data = await response.json() as (Row | Row[] | null)[];
     if (!Array.isArray(data) || data.length !== 8) throw new Error('Invalid catalog response.');
-    return data.map(value => ({ data: value, error: null }));
+    return data.map(value => ({ data: value, error: null as { message: string } | null }));
   };
 
-  const [contentResult, categoryResult, toppingResult, productResult, productToppingResult, comboResult, comboProductResult, promotionResult] = local ? await localResults() : await Promise.all([
-    supabase!.from("site_content").select("*").eq("singleton_key", "main").maybeSingle(),
-    supabase!.from("categories").select("*").order("sort_order"),
-    supabase!.from("toppings").select("*").order("name"),
-    supabase!.from("products").select("*").order("sort_order"),
-    supabase!.from("product_toppings").select("product_id,topping_id"),
-    supabase!.from("combos").select("*").order("sort_order"),
-    supabase!.from("combo_products").select("combo_id,product_id,position").order("position"),
-    supabase!.from("promotions").select("*").order("sort_order"),
-  ]);
+  const [contentResult, categoryResult, toppingResult, productResult, productToppingResult, comboResult, comboProductResult, promotionResult] = await localResults();
 
   const firstError = [contentResult, categoryResult, toppingResult, productResult, productToppingResult, comboResult, comboProductResult, promotionResult]
     .map((result) => result.error)

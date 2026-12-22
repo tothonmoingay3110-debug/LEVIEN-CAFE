@@ -17,8 +17,6 @@
     "deploy:prebuilt": "node scripts/deploy-cloudflare-prebuilt.mjs"
   },
   "dependencies": {
-    "@supabase/ssr": "latest",
-    "@supabase/supabase-js": "latest",
     "@vinext/cloudflare": "^1.0.1",
     "bcryptjs": "3.0.2",
     "next": "^16.3.6",
@@ -32,6 +30,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0-beta.sha-52b0dc0e9",
+    "@supabase/supabase-js": "2.112.1",
     "@types/node": "latest",
     "@types/qrcode": "^1.5.6",
     "@types/react": "latest",

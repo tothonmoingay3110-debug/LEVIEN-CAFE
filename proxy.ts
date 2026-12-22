@@ -1,6 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import type { Database } from "@/types/database.types";
 
 function withSecurityHeaders(response: NextResponse) {
   response.headers.set("X-Content-Type-Options", "nosniff");
@@ -11,23 +9,7 @@ function withSecurityHeaders(response: NextResponse) {
 }
 
 export async function proxy(request: NextRequest) {
-  let response = NextResponse.next({ request });
-  if (process.env.DATABASE_PROVIDER === 'postgres') return withSecurityHeaders(response);
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return withSecurityHeaders(response);
-
-  const supabase = createServerClient<Database>(url, key, {
-    cookies: {
-      getAll: () => request.cookies.getAll(),
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-      },
-    },
-  });
-  await supabase.auth.getClaims();
+  const response = NextResponse.next({ request });
   return withSecurityHeaders(response);
 }
 

@@ -3,7 +3,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { products as fallbackProducts, promotions as fallbackPromotions } from "@/lib/data";
 import { readSupabaseCatalog, type SupabaseCatalog } from "@/lib/supabase/catalog";
-import { createClient } from "@/lib/supabase/client";
 import type { Combo, Product, Promotion } from "@/types";
 import { normalizeHolidayTheme, type HolidayTheme } from "@/lib/holiday-theme";
 
@@ -174,24 +173,8 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
     };
     let unsubscribeRealtime = () => {};
     try {
-      if (process.env.NEXT_PUBLIC_DATABASE_PROVIDER === 'postgres') {
         const timer = setInterval(() => { if (document.visibilityState === 'visible') scheduleRefresh(); }, 5000);
         unsubscribeRealtime = () => clearInterval(timer);
-      } else {
-      const supabase = createClient();
-      const channel = [
-        "site_content", "categories", "toppings", "products",
-        "product_toppings", "combos", "combo_products", "promotions",
-      ].reduce(
-        (current, table) => current.on(
-          "postgres_changes",
-          { event: "*", schema: "public", table },
-          scheduleRefresh,
-        ),
-        supabase.channel("storefront-catalog-sync"),
-      ).subscribe();
-      unsubscribeRealtime = () => void supabase.removeChannel(channel);
-      }
     } catch (error) {
       console.warn("Unable to start Supabase catalog sync:", error);
     }
