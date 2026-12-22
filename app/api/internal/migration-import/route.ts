@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const expiry = Date.parse(process.env.LEVIEN_MIGRATION_EXPIRES_AT || "");
   const enabled = process.env.LEVIEN_MIGRATION_ENABLED === "true";
   if (!enabled || !token || token.length < 48 || !Number.isFinite(expiry) || Date.now() >= expiry ||
-      new URL(request.url).hostname !== HOST || !process.env.DATABASE_URL) {
+      process.env.NEXT_PUBLIC_SITE_URL !== `https://${HOST}` || !process.env.DATABASE_URL) {
     return new Response(null, { status: 404, headers });
   }
   const supplied = request.headers.get("authorization") || "";
