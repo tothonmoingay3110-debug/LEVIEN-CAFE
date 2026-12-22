@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isSameOriginRequest, requestBodyExceeds } from "@/lib/request-security";
 import { getStaffAccess, getStaffSession } from "@/lib/staff-auth";
-import { saveImage } from '@/lib/postgres/assets';
+import { saveImage, InvalidImageError } from '@/lib/postgres/assets';
 
 const scopes = new Set(["product", "topping", "combo", "promotion", "promotionAd", "promotionMobile", "logo", "about", "avatar", "reward"]);
 const extensions: Record<string, string> = {
@@ -37,6 +37,7 @@ export async function POST(request: Request) {
     const url = await saveImage(Buffer.from(await file.arrayBuffer()), file.type);
     return NextResponse.json({ url }, { status: 201 });
   } catch (error) {
+    if (error instanceof InvalidImageError) return NextResponse.json({ error: error.message }, { status: 400 });
     console.error("Unable to upload admin image:", error);
     return NextResponse.json({ error: "Unable to upload image." }, { status: 500 });
   }

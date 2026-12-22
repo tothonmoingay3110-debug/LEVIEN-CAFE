@@ -31,6 +31,12 @@ export async function POST(request: Request) {
       const removed = await database()`delete from auth.users where id=${body.id} and raw_user_meta_data->>'migration_fixture'='true' and email like 'migration-check-%@example.invalid' returning id`;
       return Response.json({removed:removed.length},{headers});
     }
+    if (body.operation === 'cleanup-test-image') {
+      if (!body.id || !/^[a-f0-9-]{36}$/i.test(body.id)) return new Response(null,{status:400,headers});
+      const testBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j8x8AAAAASUVORK5CYII=','base64');
+      const removed = await database()`delete from levien_assets.images where id=${body.id} and bytes=${testBytes} and created_at>now()-interval '15 minutes' returning id`;
+      return Response.json({removed:removed.length},{headers});
+    }
     await database().begin(async tx => {
       await tx`set local statement_timeout='20s'`;
       const checks: string[] = [], db = createPostgresDataClient(tx);
