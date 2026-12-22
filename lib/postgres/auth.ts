@@ -23,7 +23,11 @@ async function ensureTables() {
   }).catch(error => { ready = undefined; throw error; });
   await ready;
 }
-function available(row: AuthRow) { return !row.deleted_at && (!row.banned_until || Date.parse(row.banned_until) <= Date.now()); }
+function available(row: AuthRow) {
+  const fixture = row.raw_user_meta_data?.migration_fixture === true;
+  const fixtureExpiry = Date.parse(String(row.raw_user_meta_data?.migration_fixture_expires_at || ''));
+  return (!fixture || (Number.isFinite(fixtureExpiry) && fixtureExpiry > Date.now())) && !row.deleted_at && (!row.banned_until || Date.parse(row.banned_until) <= Date.now());
+}
 async function startSession(userId: string, recovery = false) {
   await ensureTables(); const token = issueToken();
   await database()`insert into auth.web_sessions(token_hash,user_id,expires_at,recovery) values (${tokenHash(token)},${userId},now()+${SESSION_SECONDS}*interval '1 second',${recovery})`;

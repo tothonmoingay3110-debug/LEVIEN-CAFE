@@ -3,6 +3,7 @@ import { database, createPostgresDataClient } from '@/lib/postgres/data';
 import { getStaffSession } from '@/lib/staff-auth';
 import { isSameOriginRequest } from '@/lib/request-security';
 import { hashPassword, verifyPassword } from '@/lib/postgres/auth-security';
+import { localCreateUser } from '@/lib/postgres/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,20 @@ export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) return new Response(null, { status: 403, headers });
   const staff = await getStaffSession();
   if (!staff || staff.role !== 'owner') return new Response(null, { status: 403, headers });
+  let body: { operation?: string; id?: string };
+  try { const raw = await request.text(); if (raw.length > 1024) return new Response(null, {status:413,headers}); body = JSON.parse(raw || '{}'); }
+  catch { return new Response(null, {status:400,headers}); }
   try {
+    if (body.operation === 'auth-fixture') {
+      const email = `migration-check-${randomUUID()}@example.invalid`, password = randomUUID()+'aA1!';
+      const user = await localCreateUser({email,password,email_confirm:true,user_metadata:{account_type:'customer',first_name:'MIGRATION',last_name:'TEST',migration_fixture:true,migration_fixture_expires_at:new Date(Date.now()+10*60000).toISOString()}});
+      return Response.json({id:user.id,email,password},{headers});
+    }
+    if (body.operation === 'cleanup-auth-fixture') {
+      if (!body.id || !/^[a-f0-9-]{36}$/i.test(body.id)) return new Response(null,{status:400,headers});
+      const removed = await database()`delete from auth.users where id=${body.id} and raw_user_meta_data->>'migration_fixture'='true' and email like 'migration-check-%@example.invalid' returning id`;
+      return Response.json({removed:removed.length},{headers});
+    }
     await database().begin(async tx => {
       await tx`set local statement_timeout='20s'`;
       const checks: string[] = [], db = createPostgresDataClient(tx);
