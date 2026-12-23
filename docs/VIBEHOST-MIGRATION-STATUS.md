@@ -33,6 +33,8 @@ Latest content verification: all 77 imported tables / 14,541 rows match the sour
 
 ## Operational notes
 
+- Drink presentation fix deployed in job `cmxzj5040lil20i5f5nva1217`: existing transparent PNG cutouts are byte-preserved in Vibe media, with alpha bounds measured ahead of time and SVG view boxes centering the complete cup over the same coffee backdrop for every drink category. 70 presentation names include catering variants; all 69 currently active drink records have a presentation. Live checks and screenshots for egg coffee, caramel coffee, salted caramel coffee, strawberry matcha and orange juice pass at 1440px, 390px and 375px (zero measured horizontal center error/overflow). Original color/logo pixels were not regenerated. Online ordering remains false and the order API rejects requests.
+
 - Canonical `NEXT_PUBLIC_SITE_URL=https://leviencafe.com` deployment job `cmxzfx90jl7sf0i5fapycle6j` succeeded (version 20). Post-deployment live-domain smoke, owner API reads and all 12 browser routes at desktop/mobile passed again, with zero page errors, overflow, broken images or observed Supabase requests. Ordering is still false and order creation returns the explicit closed response. No temporary fixture endpoints or startup maintenance remain.
 
 - Runtime data, auth sessions and image uploads use PostgreSQL, not Supabase. The Supabase package is retained only as a development-time TypeScript contract, not a runtime client.
