@@ -44,3 +44,7 @@ test('legacy storage URLs are deferred without changing original records',()=>{
  const original={image_url:'https://project.supabase.co/storage/v1/object/public/catalog-images/one.png',name:'Coffee',nested:[{image:'/api/media/local'}]};
  const changed=deferredImages(original);assert.equal(changed.image_url,'/images/product-placeholder.svg');assert.equal(changed.nested[0].image,'/api/media/local');assert.notEqual(original.image_url,changed.image_url);assert.equal(changed.name,'Coffee');
 });
+test('recovered logo resolves locally without modifying the stored URL',()=>{
+ const original={logo_url:'https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/catalog/70d10507-f67a-4e91-a44c-ab71941de9aa.jpg'};
+ const result=deferredImages(original);assert.match(result.logo_url,/^\/api\/media\/[a-f0-9-]{36}$/);assert.match(original.logo_url,/supabase\.co/);
+});
