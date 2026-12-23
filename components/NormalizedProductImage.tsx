@@ -2,6 +2,7 @@
 import presentations from '@/lib/drink-presentations.json';
 
 type Props = { src: string; alt: string; normalize: boolean };
+export function hasDrinkPresentation(name: string) { return Object.hasOwn(presentations,name.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()); }
 
 // Preserve the source photo and its color on every screen size.
 export default function NormalizedProductImage({ src, alt, normalize }: Props) {

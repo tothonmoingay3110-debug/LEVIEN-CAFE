@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/types";
 import { useStore } from "@/components/StoreProvider";
 import { ProductCustomizer } from "@/components/ProductCustomizer";
-import NormalizedProductImage from "@/components/NormalizedProductImage";
+import NormalizedProductImage, { hasDrinkPresentation } from "@/components/NormalizedProductImage";
 import { useSiteData } from "@/components/SiteDataProvider";
 import { useSalesPromotions } from "@/components/SalesPromotionProvider";
 import { recordWebEngagement } from "@/lib/web-engagement";
@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
   const [customizing, setCustomizing] = useState(false);
   const cardRef = useRef<HTMLElement>(null);
   const hasCustomization = Boolean(product.allowIce || product.allowSugar || (product.allowToppings && product.toppings?.length));
-  const isDrink = /(coffee|tea|matcha|smoothie|shake|drink)/i.test(product.category);
+  const isDrink = hasDrinkPresentation(product.name) || /(coffee|tea|matcha|smoothie|shake|drink)/i.test(product.category);
   const isCoffee = /coffee/i.test(product.category);
   useEffect(() => {
     const card = cardRef.current;
