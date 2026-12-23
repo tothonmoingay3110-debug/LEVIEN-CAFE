@@ -1,0 +1,11 @@
+@media (max-width: 650px) {
+  .card { height: auto !important; }
+  .body {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 14px 16px 16px !important;
+  }
+  .body p { min-height: 0 !important; }
+  /* Keep the seasonal outer frame, without reserving an empty decoration row. */
+  .body::before, .body::after { display: none !important; }
+}

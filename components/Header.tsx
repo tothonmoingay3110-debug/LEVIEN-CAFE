@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useStore } from "@/components/StoreProvider";
 import { useSiteData } from "@/components/SiteDataProvider";
 import { useCustomerSession } from "@/components/CustomerSessionProvider";
+import styles from './Header.module.css';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,7 +35,7 @@ export function Header() {
         <span>{shortAddress}</span>
       </div>
       <header className="siteHeader">
-        <div className="navWrap">
+        <div className={`navWrap ${styles.wrap}`}>
           <Link className="brand" href="/">
             <span className={`logo ${content.logo ? "hasUploadedLogo" : ""}`}>
               {content.logo ? <img src={content.logo} alt={`${content.storeName} logo`} /> : <b>LV</b>}
@@ -53,10 +54,10 @@ export function Header() {
             </div>
           </nav>
 
-          <div className="headerActions">
-            <form className="headerSearch" role="search" onSubmit={(event) => { event.preventDefault(); const value=search.trim(); window.dispatchEvent(new CustomEvent("levien-menu-search",{detail:value})); router.push(`/menu${value ? `?q=${encodeURIComponent(value)}` : ""}`); }}>
-              <span aria-hidden="true">⌕</span>
-              <input value={search} onChange={(event) => { const value=event.target.value; setSearch(value); if(pathname==="/menu") window.dispatchEvent(new CustomEvent("levien-menu-search",{detail:value})); }} placeholder="Search menu..." aria-label="Search the LEVIEN menu" />
+          <div className={`headerActions ${styles.actions}`}>
+            <form className={`headerSearch ${styles.search}`} role="search" onSubmit={(event) => { event.preventDefault(); const value=search.trim(); window.dispatchEvent(new CustomEvent("levien-menu-search",{detail:value})); router.push(`/menu${value ? `?q=${encodeURIComponent(value)}` : ""}`); }}>
+              <button type="submit" className={styles.submit} aria-label="Search menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+              <input type="search" enterKeyHint="search" value={search} onChange={(event) => { const value=event.target.value; setSearch(value); if(pathname==="/menu") window.dispatchEvent(new CustomEvent("levien-menu-search",{detail:value})); }} placeholder="Search menu..." aria-label="Search the LEVIEN menu" />
             </form>
             {content.onlineOrderingEnabled && <button className="button primary orderButton" onClick={openCart} aria-label={`View order, ${totalItems} ${totalItems === 1 ? "item" : "items"}`} title="View Order">
               <svg className="orderCartIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h2l1.8 9.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 8H6.1"/><circle cx="9.5" cy="19" r="1.25"/><circle cx="17.5" cy="19" r="1.25"/></svg>
