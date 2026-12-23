@@ -32,6 +32,8 @@ Latest content verification: all 77 imported tables / 14,541 rows match the sour
 
 ## Operational notes
 
+- Canonical `NEXT_PUBLIC_SITE_URL=https://leviencafe.com` deployment job `cmxzfx90jl7sf0i5fapycle6j` succeeded (version 20). Post-deployment live-domain smoke, owner API reads and all 12 browser routes at desktop/mobile passed again, with zero page errors, overflow, broken images or observed Supabase requests. Ordering is still false and order creation returns the explicit closed response. No temporary fixture endpoints or startup maintenance remain.
+
 - Runtime data, auth sessions and image uploads use PostgreSQL, not Supabase. The Supabase package is retained only as a development-time TypeScript contract, not a runtime client.
 - Auth uses one-use hashed email tokens and hashed session tokens with secure HttpOnly cookies. Staff roles and verified-email membership checks are retained.
 - Order SSE polls revisions in PostgreSQL; streams reconnect at 60 seconds to recheck route authorization. Catalog refreshes while visible.
