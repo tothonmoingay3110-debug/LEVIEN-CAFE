@@ -8,7 +8,7 @@
 - Restored 77 application/auth tables and 14,541 records, with constraints, triggers, indexes and 24 business functions. Original export: 87 tables including Storage metadata, retained in the private migration archive.
 - Source business counts rechecked: 135 products, 13 categories, 5 orders, 11 order items, 9 auth users, 6 customer profiles.
 - Original image bytes have NOT been migrated. The owner approved placeholders. Original Storage URLs are preserved in the database and mapped to placeholders when serving responses.
-- Do not delete the source Supabase project: the original images are still there and production cutover is not complete.
+- Do not delete the source Supabase project: the original images are still there. Their migration remains deferred by the owner.
 
 ## Verified on staging
 
@@ -26,7 +26,7 @@
 2. Online payment/gift-card purchasing remains disabled as configured. If enabling, supply Stripe secret/webhook keys and test webhooks before enabling either public flag. No live/test charge has been performed.
 3. Cleanup deployment `af2a21c` is verified: migration/fixture endpoints return 404; both migration enable flags remain false. Keep these endpoints removed.
 4. Expanded browser checks pass on deployed `4d569e9`: 12 public/account routes at 1440px and 390px with zero Supabase requests, page errors, overflow or broken images. Mobile registration overflow caused by intrinsic-width name inputs is fixed; the regression check now fails on overflow and broken images. Fixture tests are historical evidence; their endpoints are intentionally removed, not production features.
-5. Confirm current source/target business data at cutover, take a target backup, and perform domain/HTTPS cutover only with authorized DNS access. The production domain has NOT been moved in this task.
+5. Domain cutover is now active: both `leviencafe.com` and `www.leviencafe.com` have valid HTTPS and database health 200 on Vibe Host. Live-domain smoke, authenticated admin reads and 12 desktop/mobile browser routes pass, with zero observed Supabase requests. Online ordering remains false and POST `/api/orders` rejects requests with the closed message. Target backup and restore verification is still outstanding; the source export remains retained privately. Canonical URL deployment is being verified separately.
 
 Latest content verification: all 77 imported tables / 14,541 rows match the source in both row counts and ordered-row content checksums, with zero differences. Verified after synthetic email-flow cleanup on deployment job `cmxyzbczskhlu0i5fcymne33i`. Source data and original image bytes remain untouched.
 
@@ -37,5 +37,5 @@ Latest content verification: all 77 imported tables / 14,541 rows match the sour
 - Order SSE polls revisions in PostgreSQL; streams reconnect at 60 seconds to recheck route authorization. Catalog refreshes while visible.
 - Uploaded images are bytea records in `levien_assets.images`, so database backups must include that schema plus `auth.web_sessions`/`auth.web_tokens` when appropriate. Backups contain sensitive data; keep private and verify restoration.
 - Test fixture code and migration import endpoints must never be re-enabled on production. Migration metadata under `lib/postgres` contains schema only, no customer data.
-- Cloudflare read-only OAuth confirms the zone currently has no Worker routes. DNS still points the apex to proxied `100::`; Vibe Host reports no attached custom domains. Do not change DNS until Vibe domain attachment, TLS and final data consistency are ready. The Vibe MCP has no domain-attachment operation. Browser integration currently fails because its configured `26.1215.71434/scripts/browser-service.mjs` module is absent; do not work around this by extracting browser cookies or calling undocumented dashboard endpoints.
-- Cloudflare custom-domain inspection separately confirms `leviencafe.com` is still enabled on the `levien-cafe` production Worker (binding `a151c99cf8d7a7fd0d5c35a0b4bc86bcf78577d5`). An empty route list does not mean this binding is absent. Preserve it until Vibe domain/TLS cutover is ready.
+- Cloudflare Worker custom-domain binding was detached, not the Worker itself. Apex A is `103.110.128.248`, DNS only, TTL 300; www CNAME points to apex, DNS only. Email DNS records were preserved. Vibe Host confirms both domains active with SSL and the apex primary.
+- Browser dashboard control remains unavailable due to a missing integration module. Headless live-site regression testing works. Do not extract browser cookies or call undocumented dashboard endpoints to work around dashboard access.
