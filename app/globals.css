@@ -3130,7 +3130,9 @@ button,input,textarea,select{font-family:var(--font-ui)}
 .productGrid .drinkProductStage,.menuProductGrid .drinkProductStage{background:inherit}
 /* Keep the original transparent drink photo untouched; decorate only behind it. */
 .productCard .productImage.drinkProductStage.coffeeDrinkStage{background:#f6eadb url('/generated/drink-backdrops/coffee-v1.png') center/cover no-repeat}
-.productCard .productImage.drinkProductStage.botanicalDrinkStage{background:#f6f0e4 url('/generated/drink-backdrops/botanical-v1.png') center/cover no-repeat}
+.productCard .productImage.drinkProductStage.botanicalDrinkStage{background:#f6eadb url('/generated/drink-backdrops/coffee-v1.png') center/cover no-repeat}
+.productCard .productImage.drinkProductStage{display:grid;place-items:center}
+.productCard .productImage.drinkProductStage>.normalizedProductImage{grid-area:1/1;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:50% 50%;padding:20px 24px 16px}
 .drinkProductStage>.drinkStageLogo{display:none}
 .productImage.drinkProductStage:before{display:none}
 .homePromotionProductGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.homePromotionProductGrid .productCard{height:100%}.homePromotionProductGrid .productBody{display:flex;min-height:285px;flex-direction:column}.homePromotionProductGrid .productAddButton{margin-top:auto}.homePromotionProductGrid .productImage{height:270px}

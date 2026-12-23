@@ -1,0 +1,702 @@
+{
+  "coffee with condensed milk": {
+    "src": "/api/media/e13031e6-1456-4885-8070-d9233143bd8b",
+    "x": 266,
+    "y": 670,
+    "width": 530,
+    "height": 857,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1742387
+  },
+  "coffee latte": {
+    "src": "/api/media/a45bc303-24ad-4182-9904-2a5ffbf3044b",
+    "x": 261,
+    "y": 625,
+    "width": 476,
+    "height": 846,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1780589
+  },
+  "viet black coffee": {
+    "src": "/api/media/4b69fcaf-12dd-4604-8708-a929ce26b34c",
+    "x": 195,
+    "y": 203,
+    "width": 488,
+    "height": 713,
+    "naturalWidth": 872,
+    "naturalHeight": 1140,
+    "transparent": 749387
+  },
+  "salted foam coffee": {
+    "src": "/api/media/ce27368c-551f-4835-bd22-e1671a4ca7c2",
+    "x": 320,
+    "y": 751,
+    "width": 421,
+    "height": 740,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1844270
+  },
+  "egg foam coffee": {
+    "src": "/api/media/32b312f8-b0ba-475e-83d0-4afb2d96f331",
+    "x": 288,
+    "y": 718,
+    "width": 433,
+    "height": 748,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1828594
+  },
+  "coconut coffee": {
+    "src": "/api/media/8517419c-3566-4ae1-910d-b856451a7209",
+    "x": 261,
+    "y": 625,
+    "width": 476,
+    "height": 846,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1780623
+  },
+  "coffee frap": {
+    "src": "/api/media/f184221d-f238-4dc0-a9ca-2aaee62de0af",
+    "x": 283,
+    "y": 549,
+    "width": 530,
+    "height": 1063,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1666035
+  },
+  "coconut coffee frap": {
+    "src": "/api/media/3ffdbc73-03ac-435a-bdf3-90cb8e5d2a28",
+    "x": 283,
+    "y": 549,
+    "width": 530,
+    "height": 1063,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1666035
+  },
+  "ube coffee": {
+    "src": "/api/media/3ea087dc-f119-45c2-b466-5bb344bda0e2",
+    "x": 318,
+    "y": 770,
+    "width": 422,
+    "height": 726,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1844328
+  },
+  "caramel coffee": {
+    "src": "/api/media/7d1b0ac2-8335-4de8-92dd-e0b07e3af483",
+    "x": 307,
+    "y": 629,
+    "width": 446,
+    "height": 856,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1794596
+  },
+  "salted caramel foam coffee": {
+    "src": "/api/media/46231c7f-c617-4849-89e0-435981c98ab3",
+    "x": 320,
+    "y": 751,
+    "width": 421,
+    "height": 740,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1844270
+  },
+  "caramel mocha": {
+    "src": "/api/media/335a0ced-6d80-4752-a5fc-3d266375af06",
+    "x": 204,
+    "y": 418,
+    "width": 296,
+    "height": 567,
+    "naturalWidth": 714,
+    "naturalHeight": 1270,
+    "transparent": 783914
+  },
+  "black milk tea": {
+    "src": "/api/media/650c97d8-642c-4a9d-b1ba-a38d3990c598",
+    "x": 282,
+    "y": 592,
+    "width": 477,
+    "height": 871,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1771627
+  },
+  "jasmine milk tea": {
+    "src": "/api/media/8280dd62-6de7-4ade-a064-46ab53975514",
+    "x": 289,
+    "y": 628,
+    "width": 430,
+    "height": 822,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1817894
+  },
+  "oolong milk tea": {
+    "src": "/api/media/e86da53b-ab12-4daa-b267-7cedf0c8f57c",
+    "x": 274,
+    "y": 577,
+    "width": 489,
+    "height": 889,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1754961
+  },
+  "red thai tea": {
+    "src": "/api/media/4f2a0e2a-7b3e-4b00-9c5e-0a876b010e43",
+    "x": 290,
+    "y": 650,
+    "width": 498,
+    "height": 871,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1761249
+  },
+  "green thai tea": {
+    "src": "/api/media/21414388-847f-4769-be5b-64e0c90d5145",
+    "x": 336,
+    "y": 664,
+    "width": 465,
+    "height": 852,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1778818
+  },
+  "taro milk tea": {
+    "src": "/api/media/53e48104-49e2-4e25-beaf-f4ae67cbcd7d",
+    "x": 330,
+    "y": 675,
+    "width": 432,
+    "height": 814,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1810720
+  },
+  "rice milk tea": {
+    "src": "/api/media/8f36d1f3-8ee8-4ba1-ad35-9bf0517c3047",
+    "x": 272,
+    "y": 622,
+    "width": 515,
+    "height": 947,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1722305
+  },
+  "brown marble milk tea": {
+    "src": "/api/media/961443f7-e6f7-4025-842c-265a4ca76fe4",
+    "x": 302,
+    "y": 650,
+    "width": 454,
+    "height": 858,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1790474
+  },
+  "rose milk tea": {
+    "src": "/api/media/197f5c80-f62a-474d-b398-ae16aa528c9a",
+    "x": 240,
+    "y": 498,
+    "width": 502,
+    "height": 932,
+    "naturalWidth": 1026,
+    "naturalHeight": 1824,
+    "transparent": 1523227
+  },
+  "soursop green tea": {
+    "src": "/api/media/264a3160-d82d-44d0-a479-799214b1717a",
+    "x": 339,
+    "y": 541,
+    "width": 405,
+    "height": 761,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1846272
+  },
+  "lychee green tea": {
+    "src": "/api/media/5635a094-df26-45c1-ab62-1d8b1a9c9ea4",
+    "x": 289,
+    "y": 629,
+    "width": 471,
+    "height": 879,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1761580
+  },
+  "peach green tea": {
+    "src": "/api/media/5b87fe77-3cee-4c4b-9465-bb12e637f24d",
+    "x": 289,
+    "y": 603,
+    "width": 473,
+    "height": 883,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1753827
+  },
+  "orange green tea": {
+    "src": "/api/media/c4e16098-0a3c-4e33-af53-b71f315da4dd",
+    "x": 289,
+    "y": 603,
+    "width": 473,
+    "height": 883,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1753939
+  },
+  "mango green tea": {
+    "src": "/api/media/3a00e4c5-8c91-4219-8e64-95e793e00a2b",
+    "x": 298,
+    "y": 664,
+    "width": 433,
+    "height": 811,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1804885
+  },
+  "pink guava green tea": {
+    "src": "/api/media/38476bc4-e973-4893-b27f-26a6169001dc",
+    "x": 261,
+    "y": 499,
+    "width": 547,
+    "height": 945,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1695275
+  },
+  "strawberry green tea": {
+    "src": "/api/media/fc1dfd5b-3d8f-4c2f-9aba-0008eecef9bf",
+    "x": 306,
+    "y": 622,
+    "width": 447,
+    "height": 861,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1785306
+  },
+  "passionfruit green tea": {
+    "src": "/api/media/bf6acf70-8d3d-497f-9808-d03e1d8afee7",
+    "x": 289,
+    "y": 603,
+    "width": 473,
+    "height": 883,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1753827
+  },
+  "kumquat green tea": {
+    "src": "/api/media/76449cf3-eafd-46f1-9c9e-458eeb193fc4",
+    "x": 299,
+    "y": 657,
+    "width": 463,
+    "height": 841,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1784660
+  },
+  "pineapple green tea": {
+    "src": "/api/media/0c765302-89df-4e51-a7bd-b192a096a8a7",
+    "x": 298,
+    "y": 664,
+    "width": 433,
+    "height": 811,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1804885
+  },
+  "lemon black tea": {
+    "src": "/api/media/13295555-fed2-4f86-9013-12a16d0421b4",
+    "x": 242,
+    "y": 456,
+    "width": 470,
+    "height": 927,
+    "naturalWidth": 1026,
+    "naturalHeight": 1824,
+    "transparent": 1558564
+  },
+  "pennywort with coconut mung bean": {
+    "src": "/api/media/6aa0ae4b-0073-40c2-b476-d37b7c3f0b52",
+    "x": 268,
+    "y": 586,
+    "width": 493,
+    "height": 917,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1756540
+  },
+  "fresh orange juice": {
+    "src": "/api/media/8f3b09e4-49fd-478b-b899-d822a35f251a",
+    "x": 261,
+    "y": 534,
+    "width": 563,
+    "height": 1017,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1654271
+  },
+  "chocolate": {
+    "src": "/api/media/ed078f70-e4a8-4a06-9438-dc614f01f1fe",
+    "x": 261,
+    "y": 567,
+    "width": 517,
+    "height": 955,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1720519
+  },
+  "strawberry smoothies dairy": {
+    "src": "/api/media/46a0d12f-1705-481a-9380-16e79195f2c0",
+    "x": 285,
+    "y": 591,
+    "width": 508,
+    "height": 917,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1744133
+  },
+  "mango smoothies": {
+    "src": "/api/media/1dd476fb-1326-4b3e-b3a2-c7e24315f92b",
+    "x": 323,
+    "y": 624,
+    "width": 428,
+    "height": 862,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1798384
+  },
+  "pineapple smoothies": {
+    "src": "/api/media/b9a7a76b-6565-4412-9e5a-ac997a22c4bd",
+    "x": 308,
+    "y": 646,
+    "width": 429,
+    "height": 862,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1798228
+  },
+  "taro smoothies dairy": {
+    "src": "/api/media/e8f056d0-6156-4023-bb41-29368a96fc62",
+    "x": 283,
+    "y": 496,
+    "width": 479,
+    "height": 992,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1719064
+  },
+  "avocado smoothies dairy": {
+    "src": "/api/media/d622d51a-5541-45ae-996b-13626e1a90df",
+    "x": 300,
+    "y": 664,
+    "width": 423,
+    "height": 871,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1796573
+  },
+  "lychee smoothie": {
+    "src": "/api/media/0fec9d11-7776-4c17-95de-2270bf440fbb",
+    "x": 296,
+    "y": 628,
+    "width": 463,
+    "height": 879,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1782699
+  },
+  "coconut mung bean dairy": {
+    "src": "/api/media/7a37e6a6-b0e9-46b8-9c36-dcb486c66190",
+    "x": 286,
+    "y": 640,
+    "width": 454,
+    "height": 838,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1809231
+  },
+  "vanilla milk shake": {
+    "src": "/api/media/e2b1b361-1ed0-44c5-a132-cb909aa62d5d",
+    "x": 263,
+    "y": 507,
+    "width": 535,
+    "height": 1008,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1716127
+  },
+  "chocolate milk shake": {
+    "src": "/api/media/33d3686e-0084-43d7-aba0-1d8d1b420b85",
+    "x": 272,
+    "y": 501,
+    "width": 512,
+    "height": 1014,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1725707
+  },
+  "red thai tea milk shake": {
+    "src": "/api/media/5592f649-3d6a-4ffd-947a-ac51315383ba",
+    "x": 256,
+    "y": 494,
+    "width": 546,
+    "height": 1014,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1709983
+  },
+  "green thai tea milk shake": {
+    "src": "/api/media/2997deb4-c86c-4cbd-b627-b90be8b33f66",
+    "x": 274,
+    "y": 531,
+    "width": 519,
+    "height": 985,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1716420
+  },
+  "coconut milk shake": {
+    "src": "/api/media/e6ca702d-c5bd-47e9-b72a-759070ae3b68",
+    "x": 253,
+    "y": 497,
+    "width": 548,
+    "height": 1034,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1704576
+  },
+  "strawberry milkshake": {
+    "src": "/api/media/4612765c-8db7-4950-80c7-a6d88add9b4b",
+    "x": 179,
+    "y": 372,
+    "width": 321,
+    "height": 579,
+    "naturalWidth": 678,
+    "naturalHeight": 1206,
+    "transparent": 686520
+  },
+  "matcha latte": {
+    "src": "/api/media/563540cf-2c19-414e-bc0f-f85223dae175",
+    "x": 293,
+    "y": 609,
+    "width": 481,
+    "height": 895,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1767813
+  },
+  "matcha milk tea": {
+    "src": "/api/media/a684f5c9-946c-4951-8c71-57406960a32b",
+    "x": 336,
+    "y": 664,
+    "width": 465,
+    "height": 852,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1778818
+  },
+  "matcha frap": {
+    "src": "/api/media/0b31309f-1aed-4846-8bd5-4a9a46dc4a6b",
+    "x": 259,
+    "y": 513,
+    "width": 523,
+    "height": 988,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1722877
+  },
+  "strawberry matcha latte": {
+    "src": "/api/media/7a7c326b-c298-42ff-862c-bfc6fcd19385",
+    "x": 272,
+    "y": 589,
+    "width": 530,
+    "height": 934,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1742030
+  },
+  "mango matcha latte": {
+    "src": "/api/media/a222d55e-b654-4e4c-90ef-8eb2f6c3e17f",
+    "x": 267,
+    "y": 496,
+    "width": 520,
+    "height": 1026,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1680099
+  },
+  "peach matcha latte": {
+    "src": "/api/media/ae2c6827-dd8a-4454-a6e5-8bc1b65b05d0",
+    "x": 177,
+    "y": 329,
+    "width": 346,
+    "height": 681,
+    "naturalWidth": 714,
+    "naturalHeight": 1270,
+    "transparent": 733383
+  },
+  "salted matcha latte": {
+    "src": "/api/media/8934232a-eb5a-466b-b605-db3811a4ec99",
+    "x": 293,
+    "y": 609,
+    "width": 481,
+    "height": 895,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1767811
+  },
+  "banana matcha": {
+    "src": "/api/media/385f11ab-69e1-452a-a676-2733380c6545",
+    "x": 258,
+    "y": 501,
+    "width": 516,
+    "height": 1009,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1692156
+  },
+  "orange green tea 4000ml": {
+    "src": "/api/media/c4e16098-0a3c-4e33-af53-b71f315da4dd",
+    "x": 289,
+    "y": 603,
+    "width": 473,
+    "height": 883,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1753939
+  },
+  "mango green tea 4000ml": {
+    "src": "/api/media/3a00e4c5-8c91-4219-8e64-95e793e00a2b",
+    "x": 298,
+    "y": 664,
+    "width": 433,
+    "height": 811,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1804885
+  },
+  "black milk tea 4000ml": {
+    "src": "/api/media/650c97d8-642c-4a9d-b1ba-a38d3990c598",
+    "x": 282,
+    "y": 592,
+    "width": 477,
+    "height": 871,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1771627
+  },
+  "oolong milk tea 4000ml": {
+    "src": "/api/media/e86da53b-ab12-4daa-b267-7cedf0c8f57c",
+    "x": 274,
+    "y": 577,
+    "width": 489,
+    "height": 889,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1754961
+  },
+  "jasmine milk tea 4000ml": {
+    "src": "/api/media/8280dd62-6de7-4ade-a064-46ab53975514",
+    "x": 289,
+    "y": 628,
+    "width": 430,
+    "height": 822,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1817894
+  },
+  "redgreen thai tea 4000ml": {
+    "src": "/api/media/21414388-847f-4769-be5b-64e0c90d5145",
+    "x": 336,
+    "y": 664,
+    "width": 465,
+    "height": 852,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1778818
+  },
+  "pink guava green tea 4000ml": {
+    "src": "/api/media/38476bc4-e973-4893-b27f-26a6169001dc",
+    "x": 261,
+    "y": 499,
+    "width": 547,
+    "height": 945,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1695275
+  },
+  "strawberry green tea 4000ml": {
+    "src": "/api/media/fc1dfd5b-3d8f-4c2f-9aba-0008eecef9bf",
+    "x": 306,
+    "y": 622,
+    "width": 447,
+    "height": 861,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1785306
+  },
+  "coffee with condensed milk 4000ml": {
+    "src": "/api/media/e13031e6-1456-4885-8070-d9233143bd8b",
+    "x": 266,
+    "y": 670,
+    "width": 530,
+    "height": 857,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1742387
+  },
+  "rice milk tea 4000ml": {
+    "src": "/api/media/8f36d1f3-8ee8-4ba1-ad35-9bf0517c3047",
+    "x": 272,
+    "y": 622,
+    "width": 515,
+    "height": 947,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1722305
+  },
+  "taro milk tea 4000ml": {
+    "src": "/api/media/53e48104-49e2-4e25-beaf-f4ae67cbcd7d",
+    "x": 330,
+    "y": 675,
+    "width": 432,
+    "height": 814,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1810720
+  },
+  "passionfruit green tea 4000ml": {
+    "src": "/api/media/bf6acf70-8d3d-497f-9808-d03e1d8afee7",
+    "x": 289,
+    "y": 603,
+    "width": 473,
+    "height": 883,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1753827
+  },
+  "peach green tea 4000ml": {
+    "src": "/api/media/5b87fe77-3cee-4c4b-9465-bb12e637f24d",
+    "x": 289,
+    "y": 603,
+    "width": 473,
+    "height": 883,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1753827
+  },
+  "lychee green tea 4000ml": {
+    "src": "/api/media/5635a094-df26-45c1-ab62-1d8b1a9c9ea4",
+    "x": 289,
+    "y": 629,
+    "width": 471,
+    "height": 879,
+    "naturalWidth": 1080,
+    "naturalHeight": 1920,
+    "transparent": 1761580
+  }
+}
