@@ -177,5 +177,9 @@
   "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/product-v20260912/summer-rolls-2-shrimp-and-pork.jpg": "/api/media/dc11e2d1-a1df-4922-83ad-fdb62698f911",
   "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/product/summer-rolls-2-shrimp-and-pork.jpg": "/api/media/dc11e2d1-a1df-4922-83ad-fdb62698f911",
   "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/product-v20260912/egg-rolls-3-pork.jpg": "/api/media/c1cb079d-e60f-46c8-88f8-487f31562d09",
-  "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/product/egg-rolls-3-pork.jpg": "/api/media/c1cb079d-e60f-46c8-88f8-487f31562d09"
+  "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/product/egg-rolls-3-pork.jpg": "/api/media/c1cb079d-e60f-46c8-88f8-487f31562d09",
+  "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/product/620bc644-8149-4b22-b70e-ee7fd753e681.webp": "/generated/restored-ai-v1/fish-balls.png",
+  "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/about/a06454c9-ea5b-4616-869d-ccc9f6b6d828.webp": "/generated/restored-ai-v1/cafe-about.png",
+  "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/promotionAd/6331b13a-bf55-431b-9cf6-b322bb7a6d0f.webp": "/generated/restored-ai-v1/franchise-desktop.png",
+  "https://hvlsahxqfdinvgosegmo.supabase.co/storage/v1/object/public/catalog-images/promotionMobile/538cc2ec-2c24-4015-8ae6-aaf943ee19e7.webp": "/generated/restored-ai-v1/franchise-mobile.png"
 }
