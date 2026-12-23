@@ -1,4 +1,4 @@
-const base='https://levien-cafe-staging.n2.tinhgon.xyz';
+const base=process.env.LEVIEN_CHECK_BASE_URL||'https://levien-cafe-staging.n2.tinhgon.xyz';
 const password=process.env.LEVIEN_STAGING_ADMIN_PASSWORD;
 if(!password)throw Error('Missing local staging admin password');
 let failures=0;
