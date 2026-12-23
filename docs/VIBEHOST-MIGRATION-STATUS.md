@@ -7,7 +7,8 @@
 - Database uses the Vibe Host private network; do not enable unrestricted external access.
 - Restored 77 application/auth tables and 14,541 records, with constraints, triggers, indexes and 24 business functions. Original export: 87 tables including Storage metadata, retained in the private migration archive.
 - Source business counts rechecked: 135 products, 13 categories, 5 orders, 11 order items, 9 auth users, 6 customer profiles.
-- Original image bytes have NOT been migrated. The owner approved placeholders. Original Storage URLs are preserved in the database and mapped to placeholders when serving responses.
+- Image recovery was resumed at the owner's request: 132/135 product records now use local Vibe media. Local image archives and generated assets were located; 179 distinct historical Storage objects were matched by byte size/checksum, transferred and verified by SHA-256 readback. `legacy-image-url-map.json` resolves recovered historical URLs (including the logo and coffee promotion) to Vibe media while preserving stored source URLs. Some earlier product restorations were upgraded to their exact previously-published file when discovered; transfer count is not product count.
+- Four referenced original files remain unavailable: `product/620bc644-8149-4b22-b70e-ee7fd753e681.webp` (used by two Fried Fish Balls records), `about/a06454c9-ea5b-4616-869d-ccc9f6b6d828.webp`, `promotionAd/6331b13a-bf55-431b-9cf6-b322bb7a6d0f.webp`, `promotionMobile/538cc2ec-2c24-4015-8ae6-aaf943ee19e7.webp`. Fresh GETs all return HTTP 402 `exceed_cached_egress_quota`; no exact local copy was found in the inspected project/image archives. Popcorn Shrimp had a null source image; it is not a failed transfer. Do not invent replacements or enable spending to bypass this gate.
 - Do not delete the source Supabase project: the original images are still there. Their migration remains deferred by the owner.
 
 ## Verified on staging
