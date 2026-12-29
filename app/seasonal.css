@@ -1,0 +1,173 @@
+/* Seasonal dressing, not another campaign banner. Original remains untouched. */
+html[data-holiday-theme="christmas"] {
+  --season-editorial:url('/generated/holiday-art/christmas.webp');
+  --season-ink:#193f32; --season-paper:#faf5e9; --season-wash:#eef1e7;
+  --season-accent:#a52f3e; --season-accent-light:#e8a399; --season-gold:#c49c55;
+  --season-leaf:#527953; --season-leaf-dark:#214d3a;
+  --season-weave:repeating-linear-gradient(0deg,transparent 0 23px,#a52f3e0c 23px 25px,transparent 25px 48px),repeating-linear-gradient(90deg,transparent 0 23px,#214d3a0c 23px 25px,transparent 25px 48px);
+}
+html[data-holiday-theme="new-year"] {
+  --season-editorial:url('/generated/holiday-art/new-year.webp');
+  --season-ink:#192b49; --season-paper:#fcf8ee; --season-wash:#edf0f4;
+  --season-accent:#846020; --season-accent-light:#ddc589; --season-gold:#b5924b;
+  --season-leaf:#526c86; --season-leaf-dark:#293f5b;
+  --season-weave:radial-gradient(ellipse at center,#b5924b33 1px,transparent 1.5px);
+}
+html[data-holiday-theme="valentines"] {
+  --season-editorial:url('/generated/holiday-art/valentines.webp');
+  --season-ink:#672b42; --season-paper:#fff7f2; --season-wash:#faecec;
+  --season-accent:#ad425f; --season-accent-light:#edb6bf; --season-gold:#c3a06b;
+  --season-leaf:#83917b; --season-leaf-dark:#586650;
+  --season-weave:repeating-linear-gradient(90deg,transparent 0 16px,#ad425f0c 16px 17px,transparent 17px 34px);
+}
+html[data-holiday-theme="easter"] {
+  --season-editorial:url('/generated/holiday-art/easter.webp');
+  --season-ink:#435d4b; --season-paper:#fcfaee; --season-wash:#eff1e6;
+  --season-accent:#8b6b9f; --season-accent-light:#d6c4e2; --season-gold:#d3b65c;
+  --season-leaf:#a0b794; --season-leaf-dark:#607d57;
+  --season-weave:repeating-linear-gradient(0deg,transparent 0 16px,#8b6b9f09 16px 32px),repeating-linear-gradient(90deg,transparent 0 16px,#607d5709 16px 32px);
+}
+html[data-holiday-theme="independence-day"] {
+  --season-editorial:url('/generated/holiday-art/independence-day.webp');
+  --season-ink:#264568; --season-paper:#fcf7ee; --season-wash:#edf0f4;
+  --season-accent:#b33b40; --season-accent-light:#e6a29a; --season-gold:#c0a16a;
+  --season-leaf:#71869a; --season-leaf-dark:#264568;
+  --season-weave:repeating-linear-gradient(90deg,transparent 0 30px,#b33b400a 30px 34px,transparent 34px 64px);
+}
+html[data-holiday-theme="halloween"] {
+  --season-editorial:url('/generated/holiday-art/halloween.webp');
+  --season-price:#a75d25;
+  --season-ink:#392b3e; --season-paper:#fcf4e7; --season-wash:#f2e9e0;
+  --season-accent:#c67936; --season-accent-light:#e8ac62; --season-gold:#d5b877;
+  --season-leaf:#887957; --season-leaf-dark:#626044;
+  --season-weave:radial-gradient(ellipse at center,#392b3e16 1px,transparent 1.5px);
+}
+html[data-holiday-theme="thanksgiving"] {
+  --season-editorial:url('/generated/holiday-art/thanksgiving.webp');
+  --season-ink:#67432b; --season-paper:#fcf6e9; --season-wash:#f4ead9;
+  --season-accent:#b76839; --season-accent-light:#dcab6d; --season-gold:#cba454;
+  --season-leaf:#9c9864; --season-leaf-dark:#616940;
+  --season-weave:repeating-linear-gradient(0deg,transparent 0 23px,#b768390b 23px 25px,transparent 25px 48px),repeating-linear-gradient(90deg,transparent 0 23px,#67432b0b 23px 25px,transparent 25px 48px);
+}
+
+.seasonalArtDefinitions { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
+.seasonalAccent { display:block; position:absolute; pointer-events:none; user-select:none; overflow:hidden; }
+.seasonalAccent svg { display:block; width:100%; height:100%; overflow:visible; }
+
+/* The existing café identity and real menu content remain the focal point. */
+html[data-holiday-theme]:not([data-holiday-theme="default"]) {
+  --holiday-dark:var(--season-ink); --holiday-soft:var(--season-wash);
+  --holiday-light:var(--season-paper); --holiday-accent:var(--season-accent);
+  --holiday-frame:var(--season-gold);
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) body:has(.siteHeader) {
+  background-color:var(--season-paper);
+  background-image:var(--season-weave);
+  background-size:48px 48px;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .announcement {
+  background:var(--season-ink); color:var(--season-paper);
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .siteHeader {
+  background:var(--season-paper); border-bottom:1px solid var(--season-gold);
+  box-shadow:0 5px 18px #30271908; isolation:isolate;
+}
+.seasonalAccent--header { right:1%; bottom:-10px; width:100px; height:100px; opacity:.13; z-index:-1; }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .navWrap nav a:hover {
+  color:var(--season-ink); text-decoration-color:var(--season-accent);
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroWrap { padding-top:24px; }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroSlider {
+  border:1px solid var(--season-gold); border-radius:14px;
+  box-shadow:0 14px 38px #3027190d;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroSlider:not(.fullAdvertisement) {
+  background:var(--season-wash); min-height:480px; padding:48px 7%;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroVisual {
+  isolation:isolate; border-radius:12px;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroVisual::before {
+  content:""; position:absolute; inset:-18px -10px; z-index:0; border-radius:12px;
+  background:var(--season-editorial) center/cover no-repeat;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroPattern { display:none; }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroCopy h1 { color:var(--season-ink); }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroCopy h1 em { color:var(--season-price,var(--season-accent)); }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .visualHalo {
+  display:none;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroUploadedImage { z-index:2; }
+
+/* Seasonal paper mounts surround photos; no filters or photo source changes. */
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .productCard {
+  position:relative; padding:7px; border:1px solid var(--season-gold);
+  border-radius:14px; background:var(--season-editorial) center/cover no-repeat; margin:0;
+  box-shadow:0 5px 16px #30271909; overflow:hidden;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .productCard .productImage {
+  border:0; border-radius:8px 8px 0 0; isolation:isolate;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .productBody {
+  position:relative; padding:16px 12px 20px; min-height:160px;
+  background:var(--season-paper); border-radius:0 0 7px 7px;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .productMeta strong { color:var(--season-ink); }
+.seasonalAccent--card { width:50px; height:50px; right:-2px; bottom:-2px; z-index:2; }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .productCard:nth-child(3n+2) .seasonalAccent--card { transform:scaleX(-1); right:auto; left:-2px; }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .productCard:hover {
+  border-color:var(--season-accent); box-shadow:0 9px 24px #30271912;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .sectionHeading h2,
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .menuHero h1 { color:var(--season-ink); }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .sectionHeading {
+  padding-bottom:18px; border-bottom:1px solid color-mix(in srgb,var(--season-gold),transparent 40%);
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .mustTrySection {
+  background:color-mix(in srgb,var(--season-wash),transparent 20%);
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .categoryCard {
+  border:1px solid color-mix(in srgb,var(--season-gold),transparent 35%);
+  background:var(--season-paper); box-shadow:none;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .categoryIcon {
+  background:var(--season-wash); color:var(--season-ink);
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .menuHero {
+  position:relative; overflow:hidden; background:var(--season-wash); background-image:none;
+  border:1px solid var(--season-gold); border-radius:14px; padding:44px 6%; color:var(--season-ink);
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .menuHero>div { position:relative; max-width:75%; z-index:1; }
+.seasonalAccent--menu { width:210px; height:210px; right:18px; bottom:-24px; opacity:.85; }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .menuHero p { color:var(--season-ink); }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .siteFooter {
+  position:relative; isolation:isolate; background:var(--season-ink); border-top:3px solid var(--season-gold); color:var(--season-paper);
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .siteFooter h3 { color:var(--season-paper); }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .siteFooter :is(p,a,.footerBottom) { color:var(--season-paper); }
+.seasonalAccent--footer { width:190px; height:190px; right:0; bottom:0; opacity:.19; z-index:-1; }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) :is(a,button,input):focus-visible {
+  outline-color:var(--season-ink); outline-offset:4px;
+}
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .siteHeader input { caret-color:var(--season-ink); }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) .siteFooter :is(a,button):focus-visible { outline:2px solid var(--season-paper); outline-offset:4px; }
+html[data-holiday-theme]:not([data-holiday-theme="default"]) main ::selection { background:var(--season-ink); color:var(--season-paper); }
+
+@media(max-width:700px) {
+  html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroWrap { padding-top:12px; }
+  html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroSlider:not(.fullAdvertisement) {
+    min-height:0; padding:32px 22px 38px;
+  }
+  .seasonalAccent--header { width:64px; height:64px; opacity:.1; }
+  html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroVisual { margin-top:12px; }
+  html[data-holiday-theme]:not([data-holiday-theme="default"]) .heroVisual::before { inset:0; }
+  html[data-holiday-theme]:not([data-holiday-theme="default"]) .productCard { padding:5px; border-radius:12px; }
+  .seasonalAccent--card { width:34px; height:34px; }
+  html[data-holiday-theme]:not([data-holiday-theme="default"]) .menuHero { padding:32px 22px!important; }
+  html[data-holiday-theme]:not([data-holiday-theme="default"]) .menuHero>div { max-width:100%; }
+  .seasonalAccent--menu { width:115px; height:115px; right:-6px; bottom:-14px; opacity:.16; }
+  .seasonalAccent--footer { width:120px; height:120px; }
+  html[data-holiday-theme]:not([data-holiday-theme="default"]) .sectionHeading { padding-bottom:12px; }
+}
+@media(max-width:390px) { .seasonalAccent--card { width:46px; height:46px; } }
+@media(prefers-reduced-motion:reduce) { .seasonalAccent { animation:none; transition:none; } }

@@ -7,6 +7,7 @@ import { useStore } from "@/components/StoreProvider";
 import { useSiteData } from "@/components/SiteDataProvider";
 import { useCustomerSession } from "@/components/CustomerSessionProvider";
 import styles from './Header.module.css';
+import { SeasonalAccent } from '@/components/SeasonalAccent';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,6 +36,7 @@ export function Header() {
         <span>{shortAddress}</span>
       </div>
       <header className="siteHeader">
+        <SeasonalAccent placement="header" />
         <div className={`navWrap ${styles.wrap}`}>
           <Link className="brand" href="/">
             <span className={`logo ${content.logo ? "hasUploadedLogo" : ""}`}>

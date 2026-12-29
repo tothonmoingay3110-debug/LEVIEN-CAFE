@@ -10,6 +10,7 @@ import { useSalesPromotions } from "@/components/SalesPromotionProvider";
 import { recordWebEngagement } from "@/lib/web-engagement";
 import { useCustomerSession } from "@/components/CustomerSessionProvider";
 import styles from './ProductCard.module.css';
+import { SeasonalAccent } from '@/components/SeasonalAccent';
 
 const badgeNames = { "best-seller": "BEST SELLER", "must-try": "MUST TRY", featured: "FEATURED", new: "NEW" };
 
@@ -54,6 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
     <>
       <article className={`productCard ${styles.card}`} ref={cardRef}>
         <div className={`productImage ${isDrink ? `drinkProductStage ${isCoffee ? "coffeeDrinkStage" : "botanicalDrinkStage"}` : ""}`}>
+          <SeasonalAccent placement="card" />
           {isDrink&&content.logo&&<img className="drinkStageLogo" src={content.logo} alt="" aria-hidden="true"/>}
           <div className="badges">{product.badges.map((badge) => <span className={`badge ${badge}`} key={badge}>{badgeNames[badge]}</span>)}</div>
           {offers.length>0&&<div className="promotionBadge">{offers[0].badge_text}</div>}

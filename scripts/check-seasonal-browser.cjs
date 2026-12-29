@@ -1,0 +1,114 @@
+const { chromium } = require('D:/codexdata/.codex/tmp/levien-browser-check/node_modules/playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+
+// Browser-only fixtures: no theme changes or test records are written to production.
+const base = process.env.LEVIEN_UI_BASE_URL || 'http://localhost:3315';
+const production = 'https://leviencafe.com';
+const themes = (process.env.LEVIEN_THEMES || 'default,christmas,new-year,valentines,easter,independence-day,halloween,thanksgiving').split(',');
+const widths = (process.env.LEVIEN_WIDTHS || '375,390,1440').split(',').map(Number);
+const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migration-checks/seasonal-refresh';
+
+(async () => {
+  fs.mkdirSync(output, { recursive: true });
+  const catalog = await fetch(production + '/api/catalog').then(r => r.json());
+  assert.ok(Array.isArray(catalog) && catalog[3].length > 100);
+  assert.equal(catalog[0].online_ordering_enabled, false, 'Production must remain Closed');
+  const cache = new Map();
+  const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  const report = [];
+  try {
+    for (const theme of themes) for (const width of widths) {
+      const context = await browser.newContext({ viewport: { width, height: 960 }, reducedMotion: 'reduce' });
+      const errors = [], writes = [];
+      const page = await context.newPage();
+      page.on('pageerror', e => errors.push(e.message));
+      await page.route('**/api/**', async route => {
+        const request = route.request();
+        const url = new URL(request.url());
+        if (request.method() !== 'GET') {
+          if (!['/api/web-engagement', '/api/promotions/events'].includes(url.pathname)) writes.push(url.pathname);
+          return route.fulfill({ status: 200, json: { recorded: true } });
+        }
+        if (url.pathname === '/api/catalog') {
+          const fixture = structuredClone(catalog);
+          fixture[0].holiday_theme = theme;
+          return route.fulfill({ status: 200, json: fixture });
+        }
+        const key = url.pathname + url.search;
+        if (!cache.has(key)) cache.set(key, fetch(production + key).then(async r => ({ status: r.status, body: Buffer.from(await r.arrayBuffer()), contentType: r.headers.get('content-type') || 'application/json' })));
+        return route.fulfill(await cache.get(key));
+      });
+      try {
+        for (const pathname of ['/', '/menu']) {
+          await page.goto(base + pathname, { waitUntil: 'networkidle', timeout: 60000 });
+          await page.waitForFunction(t => document.documentElement.dataset.holidayTheme === t, theme);
+          await page.locator('.productCard').first().waitFor();
+          const state = await page.evaluate(() => {
+            const photos = [...document.querySelectorAll('.productImage > .normalizedProductImage')];
+            const imageState = photos.map(el => ({ fit: el.tagName === 'svg' ? el.getAttribute('preserveAspectRatio') : getComputedStyle(el).objectFit, filter: getComputedStyle(el).filter }));
+            const accents = [...document.querySelectorAll('.seasonalAccent')];
+            return {
+              overflow: document.documentElement.scrollWidth > innerWidth + 2,
+              overflowElements: [...document.querySelectorAll('main *,header *')].filter(el => {
+                const r = el.getBoundingClientRect();
+                return r.width && r.right > innerWidth + 2 && !el.closest('.categoryTabs');
+              }).slice(0, 8).map(el => ({ tag: el.tagName, className: String(el.className), right: Math.round(el.getBoundingClientRect().right) })),
+              banner: !!document.querySelector('.holidayShowcase'),
+              broken: [...document.images].filter(i => i.complete && !i.naturalWidth).length,
+              accentCount: accents.length,
+              badDecor: accents.some(el => getComputedStyle(el).pointerEvents !== 'none' || el.getAttribute('aria-hidden') !== 'true'),
+              orderingButtons: document.querySelectorAll('.quickAdd,.productAddButton,.orderButton').length,
+              photoCount: photos.length,
+              changedPhotos: imageState.some(el => !['contain', 'xMidYMid meet'].includes(el.fit) || el.filter !== 'none'),
+              emptyCardSpace: Math.max(...[...document.querySelectorAll('.productBody')].map(el => {
+                const last = el.lastElementChild;
+                return last ? el.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom : 0;
+              })),
+              searchVisible: !!document.querySelector('.headerSearch input')?.getClientRects().length,
+            };
+          });
+          console.log(JSON.stringify({ theme, width, pathname, ...state }));
+          await page.screenshot({ path: path.join(output, `${theme}-${width}-inspection.png`), fullPage: false });
+          assert.equal(state.overflow, false, `${theme}/${width}${pathname}: overflow`);
+          assert.equal(state.banner, false);
+          assert.equal(state.broken, 0);
+          assert.equal(state.badDecor, false);
+          assert.equal(state.orderingButtons, 0);
+          assert.equal(state.changedPhotos, false, 'Product photo fit or filter changed');
+          assert.equal(state.searchVisible, true);
+          if (width < 650) assert.ok(state.emptyCardSpace <= 24, 'Mobile card has excess empty space');
+          assert.equal(state.accentCount > 0, theme !== 'default');
+          const slug = pathname === '/' ? 'home' : 'menu';
+          await page.screenshot({ path: path.join(output, `${theme}-${width}-${slug}.png`), fullPage: false });
+          if (pathname === '/') {
+            await page.locator('#best-sellers').evaluate(el => {
+              const header = document.querySelector('.siteHeader');
+              window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - (header?.getBoundingClientRect().height || 0) - 24, behavior: 'instant' });
+            });
+            await page.screenshot({ path: path.join(output, `${theme}-${width}-cards.png`), fullPage: false });
+          }
+          if (pathname === '/menu' && theme === 'christmas' && width === 390) {
+            await page.locator('.headerSearch input').fill('Egg Foam');
+            await page.waitForTimeout(300);
+            const names = await page.locator('.productCard h3').allTextContents();
+            assert.ok(names.length > 0 && names.every(name => /egg foam/i.test(name)), 'Mobile search must still filter products');
+            await page.locator('.headerSearch input').fill('');
+            await page.waitForTimeout(300);
+            assert.equal(await page.locator('.productCard').count(), catalog[3].length);
+          }
+          report.push({ theme, width, pathname, ...state });
+        }
+        assert.deepEqual(errors, [], 'Browser runtime errors');
+        assert.deepEqual(writes, [], 'Unexpected write request');
+      } finally {
+        await page.unrouteAll({ behavior: 'ignoreErrors' });
+        await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+    fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2));
+  }
+})().catch(error => { console.error(error.message); process.exitCode = 1; });

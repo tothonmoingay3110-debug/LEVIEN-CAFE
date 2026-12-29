@@ -31,6 +31,16 @@ html:not([data-holiday-theme]) .heroSlider:not(.fullAdvertisement) .heroPattern{
 .heroSlider:not(.fullAdvertisement) .promoInfoCard{display:none}
 .heroSlider .sliderArrow{width:38px;height:38px;font-size:22px;background:#fff;border:1px solid #cad5cc;color:#183c2c;box-shadow:none}
 .heroSlider .sliderDots button.active{box-shadow:none}
+.heroPlaybackButton{position:absolute;right:12px;bottom:10px;z-index:6;display:grid;place-items:center;width:44px;height:44px;border:1px solid #cad5cc;border-radius:50%;color:#183c2c;background:#fff;cursor:pointer}
+.heroPlaybackButton svg{width:18px;height:18px;fill:currentColor}
+.heroPlaybackButton:focus-visible{outline:2px solid #183c2c;outline-offset:3px}
+/* Keep the old 2:1 ratio from turning a 480px minimum height into a 960px-wide tablet slide. */
+.heroWrap .heroSlider{width:100%;max-width:100%}
+.heroWrap .heroCopy,.heroWrap .heroVisual{min-width:0;width:100%}
+@media(min-width:701px) and (max-width:1050px){
+  .heroWrap .heroSlider:not(.fullAdvertisement){display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;height:auto;gap:30px}
+  .heroWrap .heroCopy h1{max-width:640px}
+}
 .heroSlider.fullAdvertisement{border-radius:12px;box-shadow:none;overflow:hidden}
 .fullAdvertisementLink picture,.fullAdvertisementLink img{display:block;width:100%;height:100%}
 .fullAdvertisementLink img{object-fit:contain}
