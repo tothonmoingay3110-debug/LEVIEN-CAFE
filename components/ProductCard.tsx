@@ -55,7 +55,6 @@ export function ProductCard({ product }: { product: Product }) {
     <>
       <article className={`productCard ${styles.card}`} ref={cardRef}>
         <div className={`productImage ${isDrink ? `drinkProductStage ${isCoffee ? "coffeeDrinkStage" : "botanicalDrinkStage"}` : ""}`}>
-          <SeasonalAccent placement="card" />
           {isDrink&&content.logo&&<img className="drinkStageLogo" src={content.logo} alt="" aria-hidden="true"/>}
           <div className="badges">{product.badges.map((badge) => <span className={`badge ${badge}`} key={badge}>{badgeNames[badge]}</span>)}</div>
           {offers.length>0&&<div className="promotionBadge">{offers[0].badge_text}</div>}
@@ -63,7 +62,7 @@ export function ProductCard({ product }: { product: Product }) {
           {product.image ? <NormalizedProductImage src={product.image} alt={product.name} normalize={isDrink} /> : <div className="productImagePlaceholder" role="img" aria-label={`Photo of ${product.name} unavailable`}><span>LEVIEN CAFE</span><small>{product.category}</small></div>}
           {content.onlineOrderingEnabled && <button className="quickAdd" disabled={product.soldOut} onClick={add} aria-label={`${hasCustomization ? "Customize" : "Add"} ${product.name}`} title={hasCustomization ? "Customize product" : "Add to order"}>{product.soldOut ? "×" : <span aria-hidden="true">+</span>}</button>}
         </div>
-        <div className={`productBody ${styles.body}`}><div className="productMeta"><span>{product.vietnameseName || product.category}</span><strong>${product.price.toFixed(2)}</strong></div><h3>{product.name}</h3><p>{product.description}</p>{offers.length>0&&<div className="productPromotionSummary"><span>{offers[0].description||offers[0].name}</span></div>}{content.onlineOrderingEnabled && <button className="productAddButton" disabled={product.soldOut} onClick={add}>{product.soldOut ? "Sold Out" : hasCustomization ? "Customize & Add" : "Add to Order"}</button>}</div>
+        <div className={`productBody ${styles.body}`}><div className="productMeta"><span>{product.vietnameseName || product.category}</span><strong>${product.price.toFixed(2)}</strong></div><h3>{product.name}</h3><p>{product.description}</p>{offers.length>0&&<div className="productPromotionSummary"><span>{offers[0].description||offers[0].name}</span></div>}{content.onlineOrderingEnabled && <button className="productAddButton" disabled={product.soldOut} onClick={add}>{product.soldOut ? "Sold Out" : hasCustomization ? "Customize & Add" : "Add to Order"}</button>}<SeasonalAccent placement="card" /></div>
       </article>
       {customizing && <ProductCustomizer product={product} close={() => setCustomizing(false)} />}
     </>

@@ -6,7 +6,8 @@ const assert = require('node:assert/strict');
 // Browser-only fixtures: no theme changes or test records are written to production.
 const base = process.env.LEVIEN_UI_BASE_URL || 'http://localhost:3315';
 const production = 'https://leviencafe.com';
-const themes = (process.env.LEVIEN_THEMES || 'default,christmas,new-year,valentines,easter,independence-day,halloween,thanksgiving').split(',');
+const requestedThemes = (process.env.LEVIEN_THEMES || 'christmas,new-year,valentines,easter,independence-day,halloween,thanksgiving').split(',');
+const themes = ['default', ...requestedThemes.filter(theme => theme !== 'default')];
 const widths = (process.env.LEVIEN_WIDTHS || '375,390,1440').split(',').map(Number);
 const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migration-checks/seasonal-refresh';
 
@@ -18,6 +19,7 @@ const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migrat
   const cache = new Map();
   const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
   const report = [];
+  const originalAppearance = new Map();
   try {
     for (const theme of themes) for (const width of widths) {
       const context = await browser.newContext({ viewport: { width, height: 960 }, reducedMotion: 'reduce' });
@@ -53,6 +55,14 @@ const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migrat
             const visual = hero?.querySelector('.heroVisual');
             const h = hero?.getBoundingClientRect(), v = visual?.getBoundingClientRect();
             return {
+              appearance: Object.fromEntries(['body','.announcement','.siteHeader','.heroSlider','.heroCopy h1','.heroCopy h1 em','.visualHalo','.productCard','.productImage','.productBody','.productMeta strong','.menuHero','.siteFooter'].map(selector => {
+                const element = document.querySelector(selector);
+                if (!element) return [selector, null];
+                const css = getComputedStyle(element);
+                return [selector, Object.fromEntries(['backgroundColor','backgroundImage','color','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor'].map(key => [key,css[key]]))];
+              })),
+              compositeBackdrop: !!visual && getComputedStyle(visual,'::before').backgroundImage !== 'none',
+              ornamentsOnPhotos: accents.some(el => !!el.closest('.productImage')),
               clippedHero: !!(h && v && (v.bottom > h.bottom + 1 || v.right > h.right + 1 || v.left < h.left - 1)),
               overflow: document.documentElement.scrollWidth > innerWidth + 2,
               overflowElements: [...document.querySelectorAll('main *,header *')].filter(el => {
@@ -67,13 +77,19 @@ const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migrat
               photoCount: photos.length,
               changedPhotos: imageState.some(el => !['contain', 'xMidYMid meet'].includes(el.fit) || el.filter !== 'none'),
               emptyCardSpace: Math.max(...[...document.querySelectorAll('.productBody')].map(el => {
-                const last = el.lastElementChild;
+                const last = [...el.children].filter(child => !child.classList.contains('seasonalAccent')).at(-1);
                 return last ? el.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom : 0;
               })),
               searchVisible: !!document.querySelector('.headerSearch input')?.getClientRects().length,
             };
           });
-          console.log(JSON.stringify({ theme, width, pathname, ...state }));
+          const { appearance, ...summary } = state;
+          const appearanceKey = `${width}:${pathname}`;
+          if (theme === 'default') originalAppearance.set(appearanceKey, appearance);
+          else assert.deepEqual(appearance, originalAppearance.get(appearanceKey), `${theme}/${width}${pathname}: original site palette or backgrounds changed`);
+          assert.equal(state.compositeBackdrop, false, 'Seasonal composite background must not appear behind the cup');
+          assert.equal(state.ornamentsOnPhotos, false, 'Ornaments must stay outside product photos');
+          console.log(JSON.stringify({ theme, width, pathname, paletteMatchesOriginal: true, ...summary }));
           await page.screenshot({ path: path.join(output, `${theme}-${width}-inspection.png`), fullPage: false });
           assert.equal(state.overflow, false, `${theme}/${width}${pathname}: overflow`);
           assert.equal(state.clippedHero, false, `${theme}/${width}${pathname}: hero image clipped`);

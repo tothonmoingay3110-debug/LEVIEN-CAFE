@@ -106,7 +106,7 @@ function Artwork({ theme }: { theme: HolidayTheme }) {
 export function SeasonalArtDefinitions() {
   const { content } = useSiteData();
   if (content.holidayTheme === 'default') return null;
-  return <svg className="seasonalArtDefinitions" aria-hidden="true" focusable="false">
+  return <svg className="seasonalArtDefinitions" data-theme={content.holidayTheme} aria-hidden="true" focusable="false">
     <defs><symbol id={`levien-season-${content.holidayTheme}`} viewBox="0 0 160 160"><Artwork theme={content.holidayTheme} /></symbol></defs>
   </svg>;
 }
