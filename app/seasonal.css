@@ -1,3 +1,4 @@
+@import "./seasonal-stages.css";
 /* Seasonal dressing, not another campaign banner. Original remains untouched. */
 :is(.seasonalArtDefinitions,.seasonalAccent)[data-theme="christmas"] {
   --season-ink:#193f32; --season-paper:#faf5e9; --season-wash:#eef1e7;

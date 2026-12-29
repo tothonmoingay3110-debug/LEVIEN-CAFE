@@ -55,13 +55,21 @@ const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migrat
             const visual = hero?.querySelector('.heroVisual');
             const h = hero?.getBoundingClientRect(), v = visual?.getBoundingClientRect();
             return {
-              appearance: Object.fromEntries(['body','.announcement','.siteHeader','.heroSlider','.heroCopy h1','.heroCopy h1 em','.visualHalo','.productCard','.productImage','.productBody','.productMeta strong','.menuHero','.siteFooter'].map(selector => {
+              appearance: Object.fromEntries(['body','.announcement','.siteHeader','.heroSlider','.heroCopy h1','.heroCopy h1 em','.productCard','.productImage','.productBody','.productMeta strong','.menuHero','.siteFooter'].map(selector => {
                 const element = document.querySelector(selector);
                 if (!element) return [selector, null];
                 const css = getComputedStyle(element);
                 return [selector, Object.fromEntries(['backgroundColor','backgroundImage','color','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor'].map(key => [key,css[key]]))];
               })),
-              compositeBackdrop: !!visual && getComputedStyle(visual,'::before').backgroundImage !== 'none',
+              stageErrors: [...document.querySelectorAll('.productCard .productImage, .heroSlider:not(.fullAdvertisement) .visualHalo')].filter(el => {
+                const theme = document.documentElement.dataset.holidayTheme;
+                const bg = getComputedStyle(el, el.matches('.productImage') ? '::before' : null).backgroundImage;
+                return theme === 'default' ? bg.includes('/generated/seasonal/') : !bg.includes('/generated/seasonal/' + theme + '.svg');
+              }).length,
+              clippedProducts: photos.filter(el => {
+                const r = el.getBoundingClientRect(), frame = el.parentElement.getBoundingClientRect();
+                return !r.width || !r.height || r.top < frame.top - 1 || r.bottom > frame.bottom + 1 || r.left < frame.left - 1 || r.right > frame.right + 1;
+              }).length,
               ornamentsOnPhotos: accents.some(el => !!el.closest('.productImage')),
               clippedHero: !!(h && v && (v.bottom > h.bottom + 1 || v.right > h.right + 1 || v.left < h.left - 1)),
               overflow: document.documentElement.scrollWidth > innerWidth + 2,
@@ -87,7 +95,8 @@ const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migrat
           const appearanceKey = `${width}:${pathname}`;
           if (theme === 'default') originalAppearance.set(appearanceKey, appearance);
           else assert.deepEqual(appearance, originalAppearance.get(appearanceKey), `${theme}/${width}${pathname}: original site palette or backgrounds changed`);
-          assert.equal(state.compositeBackdrop, false, 'Seasonal composite background must not appear behind the cup');
+          assert.equal(state.stageErrors, 0, 'Missing seasonal stage');
+          assert.equal(state.clippedProducts, 0, 'Clipped product image');
           assert.equal(state.ornamentsOnPhotos, false, 'Ornaments must stay outside product photos');
           console.log(JSON.stringify({ theme, width, pathname, paletteMatchesOriginal: true, ...summary }));
           await page.screenshot({ path: path.join(output, `${theme}-${width}-inspection.png`), fullPage: false });

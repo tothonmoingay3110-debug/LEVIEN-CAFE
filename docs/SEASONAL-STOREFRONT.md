@@ -8,10 +8,9 @@ photo colour, promotion, price, backend API, theme ID, and ordering setting.
 The existing Web Content selector still chooses the theme. Original removes
 all seasonal decoration. Online ordering stays Closed.
 
-Latest owner direction supersedes the earlier themed palettes/stages: holidays
-must add ornaments only. Original page colours, photo backgrounds, text,
-prices, navigation, footer, borders and campaign artwork are invariant across
-all selections. No holiday backdrop may be composited behind a product.
+Holiday backgrounds belong to the product and combo stages and the designed
+hero halo. Keep the page palette invariant. Opaque images retain their original
+background within the seasonal frame. Never apply a shared silhouette to them.
 
 ## Visual references
 
@@ -28,8 +27,7 @@ are not used behind products, on card mounts, or on page surfaces.
 - Removed `HolidayShowcase` and its conflicting legacy style stack.
 - `app/seasonal.css` owns decorative ornaments only. Artwork palette variables
   are scoped to the ornaments/SVG definitions, never to html or page surfaces.
-- Original storefront styling applies to every theme. No themed page colour,
-  texture, price colour, border colour, photo mount, or hero backdrop remains.
+- app/seasonal-stages.css selects the theme SVG and frame ink for photo stages.
 - Existing hero promotions retain their exact content and image sources.
   Full-image advertisements are not overlaid with decorative content.
 - One shared SVG symbol definition is rendered per selected theme. Menu cards
@@ -56,10 +54,10 @@ home/menu pages, at 320, 390, 768 and 1440 pixels. Checks include layout,
 images, unchanged photo fit/filter, no standalone holiday banner, decorative
 semantics, search, compact mobile cards, and hidden ordering buttons.
 It also compares computed foreground/background/border colours and background
-images against Original for every theme, checks for absent hero composites,
+images against Original for every theme, verifies the selected hero and card backgrounds,
 and rejects ornaments placed inside product photo containers.
 
-The 64 home/menu/size/theme cases passed, plus 16 checks at the 430px two-column
+Historical v29: The 64 home/menu/size/theme cases passed, plus 16 checks at the 430px two-column
 mobile layout. Separate browser checks verified
 slideshow pause/resume and disabled auto-rotation with reduced motion.
 Additional production-build checks cover 667 and 700px: the hero's image

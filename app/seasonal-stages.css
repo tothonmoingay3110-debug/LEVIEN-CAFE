@@ -1,0 +1,101 @@
+.productCard .productImage {
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+}
+.productCard .productImage > .normalizedProductImage {
+  min-height:0;min-width:0;
+}
+html[data-holiday-theme="new-year"] {
+  --celebration: url("/generated/seasonal/new-year.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 84%, #fffaf0, transparent 55%),
+    linear-gradient(164deg,#f2d5a0,#fff6de 44%,#e6bb78);
+  --frame-ink:#b88942;
+}
+html[data-holiday-theme="christmas"] {
+  --celebration: url("/generated/seasonal/christmas.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 84%, #fffaf0, transparent 55%),
+    linear-gradient(164deg,#c2d9c5,#fff9e6 44%,#94b49c);
+  --frame-ink:#356449;
+}
+html[data-holiday-theme="valentines"] {
+  --celebration: url("/generated/seasonal/valentines.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 84%, #fffaf0, transparent 55%),
+    linear-gradient(164deg,#efadc0,#fff0e9 44%,#e9a1ad);
+  --frame-ink:#a63b57;
+}
+html[data-holiday-theme="easter"] {
+  --celebration: url("/generated/seasonal/easter.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 84%, #fffaf0, transparent 55%),
+    linear-gradient(164deg,#d5c6ee,#fffbe5 44%,#bbd9ac);
+  --frame-ink:#8970ac;
+}
+html[data-holiday-theme="independence-day"] {
+  --celebration: url("/generated/seasonal/independence-day.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 84%, #fffaf0, transparent 55%),
+    linear-gradient(164deg,#abc8e7,#fffaf0 44%,#eca49f);
+  --frame-ink:#345885;
+}
+html[data-holiday-theme="halloween"] {
+  --celebration: url("/generated/seasonal/halloween.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 84%, #fffaf0, transparent 55%),
+    linear-gradient(164deg,#bc99ce,#ffeac5 44%,#f3a454);
+  --frame-ink:#563c66;
+}
+html[data-holiday-theme="thanksgiving"] {
+  --celebration: url("/generated/seasonal/thanksgiving.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 84%, #fffaf0, transparent 55%),
+    linear-gradient(164deg,#ebae64,#fff2cf 44%,#d79056);
+  --frame-ink:#98552e;
+}
+
+html[data-holiday-theme]:not([data-holiday-theme="default"]) {
+  .comboArt { background:var(--celebration) }
+  .heroSlider:not(.fullAdvertisement) .heroVisual {
+    height: clamp(255px,32vw,380px);
+    min-height:0;
+    .visualHalo {
+      width:min(96%,420px);height:100%;
+      border-radius:50% 50% 12% 12% / 52% 52% 12% 12%;
+      background:radial-gradient(ellipse 25% 3% at 50% 89%,#622a1266,transparent),var(--celebration);
+      box-shadow:inset 0 0 0 1px var(--frame-ink);
+      outline:1px solid var(--frame-ink);outline-offset:5px;
+    }
+    .heroUploadedImage {position:absolute;height:98%;width:100%;max-height:none}
+  }
+  .productCard .productImage {
+    container-type:size;
+    &::before,&::after { display:block;height:auto;filter:none;background:none; }
+    &::before {
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:var(--celebration);
+    }
+    &::after {
+      content:"";position:absolute;inset:6px;pointer-events:none;
+      border:1px solid var(--frame-ink);border-radius:6px;
+    }
+    svg.normalizedProductImage {
+      position:absolute;inset:14% 0 auto;height:76%;padding:0;
+    }
+    &:has(svg.normalizedProductImage)::before {
+      background:radial-gradient(ellipse 20% 3% at 50% 90%,#58290b77,transparent),var(--celebration);
+    }
+    @container (max-height: 205px) {
+      svg.normalizedProductImage {top:20%;height:70%}
+    }
+    &:has(img[src$="b4c9f7a2-12d0-4822-a156-8b62b103ef80"])::after {
+      background:radial-gradient(ellipse 42% 15% at 50% 72%,#69390a66,transparent);
+    }
+    img.normalizedProductImage {
+      position:absolute;inset:14% 0 auto;margin:auto;
+      height:78%;width:82%;padding:0;object-fit:contain;
+    }
+    @container (max-height:205px) {
+      img.normalizedProductImage {top:20%;height:72%}
+    }
+    /* Plate silhouette applies only to the approved original photograph. */
+    img.normalizedProductImage[src$="b4c9f7a2-12d0-4822-a156-8b62b103ef80"] {
+      position:absolute;inset:7% 0 auto;margin:auto;
+      width:min(93cqh,94cqw);height:min(93cqh,94cqw);padding:0;
+      clip-path:polygon(2.3% 36%,3.7% 34%,32% 27%,39% 20.8%,44% 22%,53% 20%,75% 15.5%,79% 16%,88% 30%,97% 42%,100% 50%,100% 61%,18% 84%,16% 83%,14% 81%);
+    }
+  }
+}

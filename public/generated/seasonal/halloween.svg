@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" preserveAspectRatio="none">
+<defs>
+<path id="star" d="M0-15L4-5L15-5L6 2L9 13L0 6L-9 13L-6 2L-15-5L-4-5Z"/>
+
+<g id="b"><path stroke="#536342" stroke-width="10" d="M0-25Q-5-48 10-54"/><g fill="#de7425"><ellipse rx="50" ry="38"/><ellipse rx="29" ry="42" fill="#ff992a"/></g><path fill="#422641" d="M-33 0L-21-20L-10 0ZM10 0L21-20L33 0ZM-31 9L-8 15V22H2V14L31 9Q0 48-31 9"/></g>
+<linearGradient id="foil"><stop stop-color="#563c66"/><stop offset=".38" stop-color="#ffedac"/><stop offset=".52" stop-color="#bd791f"/><stop offset=".8" stop-color="#ffeb9d"/><stop offset="1" stop-color="#563c66"/></linearGradient>
+</defs>
+<use href="#b" transform="translate(46 137) rotate(-20) scale(.63)"/>
+<use href="#b" transform="translate(319 91) rotate(18) scale(.74)"/>
+<use href="#b" transform="translate(363 143) scale(.4)"/>
+<path fill="none" stroke="url(#foil)" stroke-width="9" d="M-8 206Q120 229 40 287C-22 332 5 249 58 306T147 375M410 217C355 230 317 291 366 275S365 218 336 303Q324 336 253 366"/>
+<use href="#star" fill="#b67926" transform="translate(0 0) rotate(0) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(97 73) rotate(43) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(194 146) rotate(86) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(291 219) rotate(129) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(388 292) rotate(172) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(88 11) rotate(215) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(185 84) rotate(258) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(282 157) rotate(301) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(379 230) rotate(344) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(79 303) rotate(387) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(176 22) rotate(430) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(273 95) rotate(473) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(370 168) rotate(516) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(70 241) rotate(559) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(167 314) rotate(602) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(264 33) rotate(645) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(361 106) rotate(688) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(61 179) rotate(731) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(158 252) rotate(774) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(255 325) rotate(817) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(352 44) rotate(860) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(52 117) rotate(903) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(149 190) rotate(946) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(246 263) rotate(989) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(343 336) rotate(1032) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(43 55) rotate(1075) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(140 128) rotate(1118) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(237 201) rotate(1161) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(334 274) rotate(1204) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(34 347) rotate(1247) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(131 66) rotate(1290) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(228 139) rotate(1333) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(325 212) rotate(1376) scale(.32)"/>
+<use href="#star" fill="#b67926" transform="translate(25 285) rotate(1419) scale(.32)"/>
+<use href="#star" fill="#fff" transform="translate(122 4) rotate(1462) scale(.32)"/>
+<use href="#star" fill="#563c66" transform="translate(219 77) rotate(1505) scale(.32)"/>
+</svg>
