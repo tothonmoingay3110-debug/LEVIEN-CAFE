@@ -49,7 +49,11 @@ const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migrat
             const photos = [...document.querySelectorAll('.productImage > .normalizedProductImage')];
             const imageState = photos.map(el => ({ fit: el.tagName === 'svg' ? el.getAttribute('preserveAspectRatio') : getComputedStyle(el).objectFit, filter: getComputedStyle(el).filter }));
             const accents = [...document.querySelectorAll('.seasonalAccent')];
+            const hero = document.querySelector('.heroSlider:not(.fullAdvertisement)');
+            const visual = hero?.querySelector('.heroVisual');
+            const h = hero?.getBoundingClientRect(), v = visual?.getBoundingClientRect();
             return {
+              clippedHero: !!(h && v && (v.bottom > h.bottom + 1 || v.right > h.right + 1 || v.left < h.left - 1)),
               overflow: document.documentElement.scrollWidth > innerWidth + 2,
               overflowElements: [...document.querySelectorAll('main *,header *')].filter(el => {
                 const r = el.getBoundingClientRect();
@@ -72,13 +76,14 @@ const output = process.env.LEVIEN_SEASONAL_OUTPUT || 'D:/codexdata/levien-migrat
           console.log(JSON.stringify({ theme, width, pathname, ...state }));
           await page.screenshot({ path: path.join(output, `${theme}-${width}-inspection.png`), fullPage: false });
           assert.equal(state.overflow, false, `${theme}/${width}${pathname}: overflow`);
+          assert.equal(state.clippedHero, false, `${theme}/${width}${pathname}: hero image clipped`);
           assert.equal(state.banner, false);
           assert.equal(state.broken, 0);
           assert.equal(state.badDecor, false);
           assert.equal(state.orderingButtons, 0);
           assert.equal(state.changedPhotos, false, 'Product photo fit or filter changed');
           assert.equal(state.searchVisible, true);
-          if (width < 650) assert.ok(state.emptyCardSpace <= 24, 'Mobile card has excess empty space');
+          if (width <= 700) assert.ok(state.emptyCardSpace <= 24, 'Mobile card has excess empty space');
           assert.equal(state.accentCount > 0, theme !== 'default');
           const slug = pathname === '/' ? 'home' : 'menu';
           await page.screenshot({ path: path.join(output, `${theme}-${width}-${slug}.png`), fullPage: false });

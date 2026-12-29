@@ -48,6 +48,10 @@ semantics, search, compact mobile cards, and hidden ordering buttons.
 The 64 home/menu/size/theme cases passed, plus 16 checks at the 430px two-column
 mobile layout. Separate browser checks verified
 slideshow pause/resume and disabled auto-rotation with reduced motion.
+Additional production-build checks cover 667 and 700px: the hero's image
+bounds must stay inside the slide, including when there is no horizontal
+overflow. The old aspect ratio clipped the hero at these widths; the tablet
+aspect-ratio reset and compact card-body rules now cover the full breakpoint.
 Screenshots and JSON reports are saved outside Git at
 `D:/codexdata/levien-migration-checks/seasonal-refresh`.
 
